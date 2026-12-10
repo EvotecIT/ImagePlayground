@@ -1,7 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <PackageVersion>3.2.8</PackageVersion>
     <TargetFramework>netstandard2.0</TargetFramework>
-    <VersionPrefix>3.2.7</VersionPrefix>
+    <VersionPrefix>3.2.8</VersionPrefix>
     <AssemblyName>ImagePlayground.Syntax.TreeSitter</AssemblyName>
     <Description>Optional Tree-sitter syntax adapter for ChartForgeX visual stories authored with ImagePlayground.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
