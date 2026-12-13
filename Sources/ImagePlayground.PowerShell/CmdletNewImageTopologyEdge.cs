@@ -194,7 +194,7 @@ public sealed class NewImageTopologyEdgeCmdlet : PSCmdlet {
             edge.LabelOffsetY = LabelOffsetY;
         }
         if (!string.IsNullOrWhiteSpace(Color)) {
-            edge.Color = Color;
+            edge.Color = ChartForgeX.Primitives.ChartColor.Parse(Color);
         }
         if (!string.IsNullOrWhiteSpace(Href)) {
             edge.Href = Href;

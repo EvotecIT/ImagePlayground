@@ -73,7 +73,7 @@ public sealed partial class NewImageStoryCmdlet : PSCmdlet {
 
     /// <summary>Light or dark appearance for an authored story.</summary>
     [Parameter(ParameterSetName = PartsSet)]
-    public VisualThemeMode ThemeMode { get; set; } = VisualThemeMode.Dark;
+    public ImageThemeMode ThemeMode { get; set; } = ImageThemeMode.Dark;
 
     /// <summary>Optional story-specific window, desktop gradient, and syntax treatments.</summary>
     [Parameter(ParameterSetName = PartsSet)]
@@ -192,9 +192,9 @@ public sealed partial class NewImageStoryCmdlet : PSCmdlet {
             if (_stories.Count != 1) throw new PSArgumentException("New-ImageStory accepts exactly one ChartForgeX VisualStory per output path.");
             return _stories[0];
         }
-        var story = VisualStory.Create(Title).WithSize(Width, Height).WithTheme(Theme ?? VisualTheme.Graphite(), ThemeMode);
-        if (Style != null) story.WithStyle(Style);
-        if (Description.Length > 0) story.WithDescription(Description);
+        var story = VisualStory.Create(Title).Size(Width, Height).Theme(Theme ?? VisualTheme.Graphite()).ThemeMode(ThemeMode.ToChartThemeMode());
+        if (Style != null) story.Style(Style);
+        if (Description.Length > 0) story.Description(Description);
         foreach (var sceneSpec in Scenes) {
             var scene = story.Scene(sceneSpec.Id, sceneSpec.Title, sceneSpec.DurationSeconds, sceneSpec.Layout);
             foreach (var panel in sceneSpec.Panels) scene.Panel(panel.Id, panel.Surface, panel.Title, panel.Weight);

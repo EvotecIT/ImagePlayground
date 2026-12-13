@@ -64,7 +64,7 @@ public sealed class NewImageConsoleStoryTabCmdlet : PSCmdlet {
 
     /// <summary>Light or dark appearance for this tab, independent of its shell profile.</summary>
     [Parameter]
-    public VisualThemeMode ThemeMode { get; set; } = VisualThemeMode.Dark;
+    public ImageThemeMode ThemeMode { get; set; } = ImageThemeMode.Dark;
 
     /// <summary>Optional cursor and title-bar overrides for this tab.</summary>
     [Parameter]
@@ -80,33 +80,33 @@ public sealed class NewImageConsoleStoryTabCmdlet : PSCmdlet {
     protected override void ProcessRecord() {
         var profile = Profile.ToUpperInvariant();
         var dialect = TerminalDialect.PowerShell;
-        var icon = TerminalTabIcon.PowerShell;
+        var icon = ImageConsoleTabIcon.PowerShell;
         var defaultTitle = "PowerShell";
         var defaultDirectory = @"C:\";
         var defaultPalette = "PowerShell";
         switch (profile) {
             case "WINDOWSPOWERSHELL":
-                icon = TerminalTabIcon.WindowsPowerShell;
+                icon = ImageConsoleTabIcon.WindowsPowerShell;
                 defaultTitle = "Windows PowerShell";
                 defaultPalette = "WindowsPowerShell";
                 break;
             case "UBUNTU":
                 dialect = TerminalDialect.Bash;
-                icon = TerminalTabIcon.Ubuntu;
+                icon = ImageConsoleTabIcon.Ubuntu;
                 defaultTitle = "Ubuntu";
                 defaultDirectory = "~";
                 defaultPalette = "Ubuntu";
                 break;
             case "BASH":
                 dialect = TerminalDialect.Bash;
-                icon = TerminalTabIcon.Bash;
+                icon = ImageConsoleTabIcon.Bash;
                 defaultTitle = "Bash";
                 defaultDirectory = "~";
                 defaultPalette = "Dark";
                 break;
             case "COMMANDPROMPT":
                 dialect = TerminalDialect.CommandPrompt;
-                icon = TerminalTabIcon.CommandPrompt;
+                icon = ImageConsoleTabIcon.CommandPrompt;
                 defaultTitle = "Command Prompt";
                 defaultPalette = "Campbell";
                 break;
@@ -116,7 +116,7 @@ public sealed class NewImageConsoleStoryTabCmdlet : PSCmdlet {
         WriteObject(new ImageConsoleStoryStep(
             Background.IsPresent ? TerminalStoryStepKind.DeclareTab : TerminalStoryStepKind.OpenTab,
             string.Empty,
-            TerminalTextTone.Default,
+            ImageConsoleTextTone.Default,
             TransitionSeconds,
             null,
             Id,

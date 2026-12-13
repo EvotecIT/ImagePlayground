@@ -45,8 +45,8 @@ public sealed class NewImageVisualMotionCueCmdlet : PSCmdlet {
     /// <inheritdoc />
     protected override void EndProcessing() {
         WriteObject(new VisualMotionCue(TargetId, Effect)
-            .WithTiming(DelaySeconds, DurationSeconds)
-            .WithEasing(Easing)
-            .WithDistance(DistancePixels));
+            .Timing(DelaySeconds, DurationSeconds)
+            .Easing(Easing)
+            .DistancePixels(DistancePixels));
     }
 }

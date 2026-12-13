@@ -21,7 +21,7 @@ public sealed class NewImageConsoleStoryOutputCmdlet : PSCmdlet {
     /// <summary>Semantic output color.</summary>
     [Parameter]
     [Alias("Tone")]
-    public TerminalTextTone Style { get; set; } = TerminalTextTone.Default;
+    public ImageConsoleTextTone Style { get; set; } = ImageConsoleTextTone.Default;
 
     /// <inheritdoc />
     protected override void ProcessRecord() {

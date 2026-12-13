@@ -58,7 +58,7 @@ public sealed class NewImageCanvasInfoTileCmdlet : PSCmdlet {
 
     /// <summary>Built-in icon treatment.</summary>
     [Parameter]
-    public VisualCanvasInfoTileIconKind IconKind { get; set; } = VisualCanvasInfoTileIconKind.Text;
+    public ImageCanvasIconKind IconKind { get; set; } = ImageCanvasIconKind.Text;
 
     /// <summary>Compact chart treatment.</summary>
     [Parameter]
@@ -86,13 +86,13 @@ public sealed class NewImageCanvasInfoTileCmdlet : PSCmdlet {
         var tile = new VisualCanvasInfoTileLayer(X, Y, Width, Height, Icon, Label, Value) {
             Detail = Detail,
             SurfaceStyle = SurfaceStyle,
-            IconKind = IconKind,
+            Icon = IconKind.ToChartIcon(),
             TextFitPolicy = TextFitPolicy
         };
-        if (Accent.HasValue) tile.AccentOverride = ChartColorConverter.Convert(Accent);
+        if (Accent.HasValue) tile.Accent = ChartColorConverter.Convert(Accent);
         if (MyInvocation.BoundParameters.ContainsKey(nameof(Progress))) tile.Progress = Progress;
         var maximum = MyInvocation.BoundParameters.ContainsKey(nameof(MiniChartMaximum)) ? MiniChartMaximum : (double?)null;
-        tile.WithMiniChart(MiniChartKind, MiniValues, maximum);
+        tile.MiniChart(MiniChartKind, MiniValues, maximum);
         WriteObject(tile);
     }
 }

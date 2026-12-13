@@ -62,7 +62,7 @@ public partial class ImageHelper {
         Image leading = secondFirst ? second : first, trailing = secondFirst ? first : second;
         composition.DrawImage(ToChartImage(leading.Raster), 0, 0, leading.Width, leading.Height);
         composition.DrawImage(ToChartImage(trailing.Raster), vertical ? 0 : leading.Width, vertical ? leading.Height : 0, trailing.Width, trailing.Height);
-        using var output = Image.FromRaster(ToOfficeImage(composition.ToImage())); output.Save(outFilePath);
+        using var output = Image.FromRaster(ToOfficeImage(composition.ToRgbaImage())); output.Save(outFilePath);
     }
     /// <summary>Creates a background with a grid of randomly colored squares.</summary>
     public static void Create(string filePath, int width, int height, OfficeColor color, bool open = false) {
@@ -77,7 +77,7 @@ public partial class ImageHelper {
         for (int y = 20; y < height / 20 * 20; y += 20) {
             for (int x = 20; x < width / 20 * 20; x += 20) composition.FillRectangle(x-14, y-14, 28, 28, ChartColor.FromRgba((byte)random.Next(255), (byte)random.Next(255), (byte)random.Next(255), 255));
         }
-        using var image = Image.FromRaster(ToOfficeImage(composition.ToImage())); image.Save(filePath, open);
+        using var image = Image.FromRaster(ToOfficeImage(composition.ToRgbaImage())); image.Save(filePath, open);
     }
     internal static RgbaImage ToChartImage(OfficeRasterImage image) => new RgbaImage(image.Width, image.Height, image.GetPixels());
     internal static OfficeRasterImage ToOfficeImage(RgbaImage image) => OfficeRasterImage.FromRgba32(image.Width, image.Height, image.Pixels);

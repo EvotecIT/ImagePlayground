@@ -17,6 +17,6 @@ public partial class ImageHelper {
             using var image = Image.Load(files[i]); image.Resize(tileWidth, tileHeight, false);
             composition.DrawImage(ToChartImage(image.Raster), i % columns * tileWidth, i / columns * tileHeight, tileWidth, tileHeight);
         }
-        using var output = Image.FromRaster(ToOfficeImage(composition.ToImage())); output.Save(outFilePath);
+        using var output = Image.FromRaster(ToOfficeImage(composition.ToRgbaImage())); output.Save(outFilePath);
     }
 }

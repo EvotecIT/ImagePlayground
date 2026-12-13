@@ -11,7 +11,7 @@ Creates a positioned information tile for a visual canvas.
 ## SYNTAX
 ### __AllParameterSets
 ```powershell
-New-ImageCanvasInfoTile [-X] <double> [-Y] <double> [-Width] <double> [-Height] <double> [-Icon] <string> [-Label] <string> [-Value] <string> [-Detail <string>] [-Accent <ChartColor>] [-SurfaceStyle <VisualCanvasInfoTileSurfaceStyle>] [-IconKind <VisualCanvasInfoTileIconKind>] [-MiniChartKind <VisualCanvasInfoTileMiniChartKind>] [-MiniValues <double[]>] [-MiniChartMaximum <double>] [-Progress <double>] [-TextFitPolicy <VisualCanvasTextFitPolicy>] [<CommonParameters>]
+New-ImageCanvasInfoTile [-X] <double> [-Y] <double> [-Width] <double> [-Height] <double> [-Icon] <string> [-Label] <string> [-Value] <string> [-Detail <string>] [-Accent <ChartColor>] [-SurfaceStyle <VisualCanvasInfoTileSurfaceStyle>] [-IconKind <ImageCanvasIconKind>] [-MiniChartKind <VisualCanvasInfoTileMiniChartKind>] [-MiniValues <double[]>] [-MiniChartMaximum <double>] [-Progress <double>] [-TextFitPolicy <VisualCanvasTextFitPolicy>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -95,7 +95,7 @@ Accept wildcard characters: False
 Built-in icon treatment.
 
 ```yaml
-Type: VisualCanvasInfoTileIconKind
+Type: ImageCanvasIconKind
 Parameter Sets: __AllParameterSets
 Aliases: None
 Possible values: Text, Computer, Network, OperatingSystem, Cpu, Memory, User, Domain, Terminal, Storage, Shield

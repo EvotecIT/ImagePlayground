@@ -89,7 +89,7 @@ Describe 'New-ImageChart' {
         $definition = New-ImageChartRadial -Name 'CPU' -Value 75
         $chart = New-ImageChart -Definition $definition -Options $options -FilePath $file -Width 480 -Height 320 -PassThru
 
-        $chart.Options.ShowProgressRingCenterLabel | Should -BeFalse
+        $chart.Options.Progress.ShowRingCenterLabel | Should -BeFalse
         Test-Path -LiteralPath $file | Should -BeTrue
     }
 
@@ -327,7 +327,7 @@ Describe 'New-ImageChart' {
             [ChartForgeX.Primitives.ChartPoint]::new(2, 14)
             [ChartForgeX.Primitives.ChartPoint]::new(3, 9)
         )
-        $chart = [ChartForgeX.Core.Chart]::Create().WithSize(200, 150)
+        $chart = [ChartForgeX.Core.Chart]::Create().Size(200, 150)
         [void] $chart.AddLine('Latency', $points, [ChartForgeX.Primitives.ChartColor]::FromHex('#2563EB'))
 
         New-ImageChart -Chart $chart -FilePath $file
@@ -485,8 +485,8 @@ Describe 'New-ImageChart' {
 
         $chart.Title | Should -Be 'Builds by result'
         $chart.Subtitle | Should -Be 'Week 41'
-        @($chart.Options.XAxisLabels | ForEach-Object { $_.Text }) | Should -Be @('Mon', 'Tue', 'Wed')
-        $chart.Options.BarMode.ToString() | Should -Be 'Stacked'
+        @($chart.Options.XAxis.Labels | ForEach-Object { $_.Text }) | Should -Be @('Mon', 'Tue', 'Wed')
+        $chart.Options.Bars.Mode.ToString() | Should -Be 'Stacked'
         $svg = Get-Content -Path $file -Raw
         $svg | Should -Match 'Builds by result'
         $svg | Should -Match 'Tue'
@@ -496,7 +496,7 @@ Describe 'New-ImageChart' {
         $file = Join-Path -Path $TestDir -ChildPath 'chart-default-labels.svg'
         $chart = New-ImageChart -FilePath $file -PassThru { New-ImageChartBar -Name A -Value 3, 5, 2 }
 
-        @($chart.Options.XAxisLabels | ForEach-Object { $_.Text }) | Should -Be @('1', '2', '3')
+        @($chart.Options.XAxis.Labels | ForEach-Object { $_.Text }) | Should -Be @('1', '2', '3')
     }
 
     It 'writes <Extension> output through the ImagePlayground encoder' -TestCases @(

@@ -18,7 +18,7 @@ public sealed class NewImageConsoleStoryBlankLineCmdlet : PSCmdlet {
         WriteObject(new ImageConsoleStoryStep(
             TerminalStoryStepKind.Blank,
             string.Empty,
-            TerminalTextTone.Default,
+            ImageConsoleTextTone.Default,
             0,
             null));
     }

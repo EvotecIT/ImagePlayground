@@ -11,7 +11,7 @@ Creates a generic source-to-result visual story from resolved scenes and declare
 ## SYNTAX
 ### Parts (Default)
 ```powershell
-New-ImageStory -Title <string> -Scenes <ImageStorySceneSpec[]> -Outcomes <ImageStoryOutcomeSpec[]> -FilePath <string> [-Description <string>] [-Width <int>] [-Height <int>] [-Theme <VisualTheme>] [-ThemeMode <VisualThemeMode>] [-Style <VisualStoryStyleOptions>] [-BundlePath <string>] [-BundleFormats <string[]>] [-CapturedAtUtc <DateTimeOffset>] [-FramesPerSecond <int>] [-EndHoldSeconds <double>] [-TransitionSeconds <double>] [-AnimationScale <int>] [-MaximumFrames <int>] [-NoLoop] [-PlayCount <int>] [-Player] [-Show] [-PassThru] [<CommonParameters>]
+New-ImageStory -Title <string> -Scenes <ImageStorySceneSpec[]> -Outcomes <ImageStoryOutcomeSpec[]> -FilePath <string> [-Description <string>] [-Width <int>] [-Height <int>] [-Theme <VisualTheme>] [-ThemeMode <ImageThemeMode>] [-Style <VisualStoryStyleOptions>] [-BundlePath <string>] [-BundleFormats <string[]>] [-CapturedAtUtc <DateTimeOffset>] [-FramesPerSecond <int>] [-EndHoldSeconds <double>] [-TransitionSeconds <double>] [-AnimationScale <int>] [-MaximumFrames <int>] [-NoLoop] [-PlayCount <int>] [-Player] [-Show] [-PassThru] [<CommonParameters>]
 ```
 
 ### Story
@@ -365,7 +365,7 @@ Accept wildcard characters: False
 Light or dark appearance for an authored story.
 
 ```yaml
-Type: VisualThemeMode
+Type: ImageThemeMode
 Parameter Sets: Parts
 Aliases: None
 Possible values: Light, Dark

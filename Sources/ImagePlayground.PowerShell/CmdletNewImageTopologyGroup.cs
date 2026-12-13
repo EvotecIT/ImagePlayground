@@ -116,7 +116,7 @@ public sealed class NewImageTopologyGroupCmdlet : PSCmdlet {
             group.IconId = IconId;
         }
         if (!string.IsNullOrWhiteSpace(Color)) {
-            group.Color = Color;
+            group.Color = ChartForgeX.Primitives.ChartColor.Parse(Color);
         }
         if (!string.IsNullOrWhiteSpace(Href)) {
             group.Href = Href;

@@ -11,7 +11,7 @@ Creates a typed output step for an ImagePlayground console story.
 ## SYNTAX
 ### __AllParameterSets
 ```powershell
-New-ImageConsoleStoryOutput [-Text] <string> [-Style <TerminalTextTone>] [<CommonParameters>]
+New-ImageConsoleStoryOutput [-Text] <string> [-Style <ImageConsoleTextTone>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -32,7 +32,7 @@ The semantic tone is rendered consistently across SVG, HTML, PNG, GIF, and APNG 
 Semantic output color.
 
 ```yaml
-Type: TerminalTextTone
+Type: ImageConsoleTextTone
 Parameter Sets: __AllParameterSets
 Aliases: Tone
 Possible values: Default, Muted, Accent, Success, Warning, Error

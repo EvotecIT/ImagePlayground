@@ -26,7 +26,7 @@ New-ImageStoryPanel -Id <string> -SourceText <string> [-Title <string>] [-Weight
 
 ### Replay
 ```powershell
-New-ImageStoryPanel -Id <string> -Replay <StoryReplay> [-Title <string>] [-Weight <double>] [-TerminalOptions <VisualStoryTerminalOptions>] [-ReplayTheme <VisualTheme>] [-ReplayThemeMode <VisualThemeMode>] [-ReplayStyle <TerminalStyleOptions>] [-AccessibleText <string>] [<CommonParameters>]
+New-ImageStoryPanel -Id <string> -Replay <StoryReplay> [-Title <string>] [-Weight <double>] [-TerminalOptions <VisualStoryTerminalOptions>] [-ReplayTheme <VisualTheme>] [-ReplayThemeMode <ImageThemeMode>] [-ReplayStyle <TerminalStyleOptions>] [-AccessibleText <string>] [<CommonParameters>]
 ```
 
 ### Terminal
@@ -247,7 +247,7 @@ Accept wildcard characters: False
 Light or dark appearance for a recorded-replay panel.
 
 ```yaml
-Type: VisualThemeMode
+Type: ImageThemeMode
 Parameter Sets: Replay
 Aliases: None
 Possible values: Light, Dark

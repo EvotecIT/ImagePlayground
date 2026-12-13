@@ -82,10 +82,10 @@ public sealed class NewImageTimelineBlockCmdlet : PSCmdlet {
             ThrowTerminatingError(new ErrorRecord(exception, "NewImageTimelineBlockMissingItem", ErrorCategory.InvalidArgument, null));
         }
         var block = ActivityTimelineBlock.Create()
-            .WithEventSurfaces(!Compact.IsPresent)
-            .WithTheme(ChartThemeResolver.Resolve(Theme), ChartThemeResolver.ResolveMode(Theme));
-        if (!string.IsNullOrWhiteSpace(Title)) block.WithTitle(Title);
-        if (!string.IsNullOrWhiteSpace(Subtitle)) block.WithSubtitle(Subtitle);
+            .ShowEventSurfaces(!Compact.IsPresent)
+            .Theme(ChartThemeResolver.Resolve(Theme)).ThemeMode(ChartThemeResolver.ResolveMode(Theme));
+        if (!string.IsNullOrWhiteSpace(Title)) block.Title(Title);
+        if (!string.IsNullOrWhiteSpace(Subtitle)) block.Subtitle(Subtitle);
         foreach (var item in items) AddItem(block, item);
         VisualBlockSize.Apply(this, block, Width, Height);
         WriteObject(block);
@@ -103,7 +103,7 @@ public sealed class NewImageTimelineBlockCmdlet : PSCmdlet {
                 block.AddHiddenSummary(item.HiddenCount, item.Title);
                 break;
             default:
-                block.AddEvent(item.Title, item.Timestamp, item.Status, item.Badge, item.Detail, item.Symbol);
+                block.AddEvent(item.Title, item.Timestamp, item.Tone, item.Badge, item.Detail, item.Symbol);
                 break;
         }
     }

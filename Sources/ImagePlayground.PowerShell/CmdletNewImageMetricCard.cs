@@ -42,11 +42,11 @@ public sealed class NewImageMetricCardCmdlet : PSCmdlet {
 
     /// <summary>Semantic metric status.</summary>
     [Parameter]
-    public VisualStatus Status { get; set; } = VisualStatus.Neutral;
+    public ImageVisualStatus Status { get; set; } = ImageVisualStatus.Neutral;
 
     /// <summary>Built-in metric icon.</summary>
     [Parameter]
-    public VisualIcon Icon { get; set; } = VisualIcon.None;
+    public ImageMetricCardIcon Icon { get; set; } = ImageMetricCardIcon.None;
 
     /// <summary>Values used by the optional mini chart.</summary>
     [Parameter]
@@ -87,19 +87,19 @@ public sealed class NewImageMetricCardCmdlet : PSCmdlet {
     /// <inheritdoc />
     protected override void ProcessRecord() {
         var card = MetricCard.Create()
-            .WithMetric(Label, Value, string.IsNullOrWhiteSpace(Format) ? null : Format, string.IsNullOrWhiteSpace(Unit) ? null : Unit)
-            .WithSize(Width, Height)
-            .WithTheme(ChartThemeResolver.Resolve(Theme), ChartThemeResolver.ResolveMode(Theme))
-            .WithStatus(Status)
-            .WithIcon(Icon)
-            .WithCard(!NoCard.IsPresent)
-            .WithTransparentBackground(Transparent.IsPresent);
-        if (!string.IsNullOrWhiteSpace(Caption)) card.WithCaption(Caption);
-        if (!string.IsNullOrWhiteSpace(Trend)) card.WithTrend(Trend);
+            .Metric(Label, Value, string.IsNullOrWhiteSpace(Format) ? null : Format, string.IsNullOrWhiteSpace(Unit) ? null : Unit)
+            .Size(Width, Height)
+            .Theme(ChartThemeResolver.Resolve(Theme)).ThemeMode(ChartThemeResolver.ResolveMode(Theme))
+            .Tone(Status.ToChartTone())
+            .Icon(Icon.ToChartIcon())
+            .ShowCard(!NoCard.IsPresent)
+            .TransparentBackground(Transparent.IsPresent);
+        if (!string.IsNullOrWhiteSpace(Caption)) card.Caption(Caption);
+        if (!string.IsNullOrWhiteSpace(Trend)) card.Trend(Trend);
         if (MiniValues.Length > 0) {
             var color = ChartColorConverter.Convert(MiniColor);
-            if (MiniChart.Equals("Bars", StringComparison.OrdinalIgnoreCase)) card.WithMiniBars(MiniValues, color: color);
-            else card.WithMiniSparkline(MiniValues, color: color);
+            if (MiniChart.Equals("Bars", StringComparison.OrdinalIgnoreCase)) card.MiniBars(MiniValues, color: color);
+            else card.MiniSparkline(MiniValues, color: color);
         }
         WriteObject(card);
     }

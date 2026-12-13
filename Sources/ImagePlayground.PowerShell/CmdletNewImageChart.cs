@@ -241,16 +241,16 @@ public sealed class NewImageChartCmdlet : ImageCmdlet {
 
     private void SaveChart(Chart chart) {
         if (MyInvocation.BoundParameters.ContainsKey(nameof(Title))) {
-            chart.WithTitle(Title);
+            chart.Title(Title);
         }
         if (MyInvocation.BoundParameters.ContainsKey(nameof(Subtitle))) {
-            chart.WithSubtitle(Subtitle);
+            chart.Subtitle(Subtitle);
         }
         if (XLabel != null && XLabel.Length > 0) {
-            chart.WithXLabels(XLabel);
+            chart.XLabels(XLabel);
         }
         if (SecondaryYTitle != null) {
-            chart.WithSecondaryYAxis(SecondaryYTitle);
+            chart.SecondaryYAxis(s => s.Title(SecondaryYTitle));
         }
         VisualWatermark[] watermarks = Watermark ?? System.Array.Empty<VisualWatermark>();
         var output = PowerShellPathResolver.ResolveFileSystemPath(this, FilePath);
@@ -311,7 +311,7 @@ public sealed class NewImageChartCmdlet : ImageCmdlet {
             var size = chart.Options.Size;
             var width = MyInvocation.BoundParameters.ContainsKey(nameof(Width)) ? Width : size.Width;
             var height = MyInvocation.BoundParameters.ContainsKey(nameof(Height)) ? Height : size.Height;
-            chart.WithSize(width, height);
+            chart.Size(width, height);
         }
 
         var showGrid = MyInvocation.BoundParameters.ContainsKey(nameof(ShowGrid)) ? ShowGrid.IsPresent : (bool?)null;

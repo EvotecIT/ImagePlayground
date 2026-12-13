@@ -34,7 +34,7 @@ public sealed class NewImageConsoleStoryCommandCmdlet : PSCmdlet {
         WriteObject(new ImageConsoleStoryStep(
             TerminalStoryStepKind.Command,
             Text,
-            TerminalTextTone.Default,
+            ImageConsoleTextTone.Default,
             DurationSeconds,
             null));
     }

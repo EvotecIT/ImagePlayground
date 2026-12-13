@@ -124,20 +124,20 @@ public sealed class NewImageTableBlockCmdlet : PSCmdlet {
         }
 
         var table = ChartTable.Create()
-            .WithDenseMode(Dense.IsPresent)
-            .WithHeader(!NoHeader.IsPresent)
-            .WithRowStriping(!NoRowStriping.IsPresent)
-            .WithTheme(ChartThemeResolver.Resolve(Theme), ChartThemeResolver.ResolveMode(Theme));
+            .Dense(Dense.IsPresent)
+            .ShowHeader(!NoHeader.IsPresent)
+            .RowStriping(!NoRowStriping.IsPresent)
+            .Theme(ChartThemeResolver.Resolve(Theme)).ThemeMode(ChartThemeResolver.ResolveMode(Theme));
         foreach (var column in columns) {
             table.AddColumn(column.Header, column.Alignment, column.Width, column.Format);
         }
-        if (!string.IsNullOrWhiteSpace(Title)) table.WithTitle(Title);
-        if (!string.IsNullOrWhiteSpace(Subtitle)) table.WithSubtitle(Subtitle);
+        if (!string.IsNullOrWhiteSpace(Title)) table.Title(Title);
+        if (!string.IsNullOrWhiteSpace(Subtitle)) table.Subtitle(Subtitle);
         foreach (var row in _rows) {
             table.AddRow(ResolveValues(row, columns));
         }
         if (!string.IsNullOrWhiteSpace(StatusColumn)) {
-            table.WithStatusColumn(ResolveStatusHeader(columns));
+            table.StatusColumn(ResolveStatusHeader(columns));
         }
         VisualBlockSize.Apply(this, table, Width, Height);
         WriteObject(table);

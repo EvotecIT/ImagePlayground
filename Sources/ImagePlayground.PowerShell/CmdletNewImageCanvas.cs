@@ -109,18 +109,18 @@ public sealed class NewImageCanvasCmdlet : PSCmdlet {
         ValidateCanvasInput();
         var canvas = _canvases.Count == 1 ? _canvases[0] : CreateCanvas();
         if (_canvases.Count == 0 || MyInvocation.BoundParameters.ContainsKey(nameof(Theme))) {
-            canvas.WithTheme(VisualTheme.Graphite(), Theme.Equals("Dark", StringComparison.OrdinalIgnoreCase)
-                ? VisualThemeMode.Dark
-                : VisualThemeMode.Light);
+            canvas.Theme(VisualTheme.Graphite()).ThemeMode(Theme.Equals("Dark", StringComparison.OrdinalIgnoreCase)
+                ? ChartForgeX.ThemeMode.Dark
+                : ChartForgeX.ThemeMode.Light);
         }
         ApplyBackground(canvas);
         if (LayerDefinition != null) {
             foreach (var result in LayerDefinition.Invoke()) AddLayer(result);
         }
         foreach (var layer in _layers) canvas.AddLayer(layer);
-        if (!string.IsNullOrWhiteSpace(Title)) canvas.WithTitle(Title);
-        if (MyInvocation.BoundParameters.ContainsKey(nameof(Backdrop))) canvas.WithBackdrop(Backdrop);
-        if (MyInvocation.BoundParameters.ContainsKey(nameof(PngOutputScale))) canvas.WithPngOutputScale(PngOutputScale);
+        if (!string.IsNullOrWhiteSpace(Title)) canvas.Title(Title);
+        if (MyInvocation.BoundParameters.ContainsKey(nameof(Backdrop))) canvas.BackdropStyle(Backdrop);
+        if (MyInvocation.BoundParameters.ContainsKey(nameof(PngOutputScale))) canvas.RasterScale(PngOutputScale);
         var directory = Path.GetDirectoryName(output);
         if (!string.IsNullOrWhiteSpace(directory)) Directory.CreateDirectory(directory!);
         canvas.Save(output);
@@ -180,8 +180,8 @@ public sealed class NewImageCanvasCmdlet : PSCmdlet {
     private void ApplyBackground(VisualCanvas canvas) {
         var top = ChartColorConverter.Convert(BackgroundTop);
         var bottom = ChartColorConverter.Convert(BackgroundBottom);
-        if (top.HasValue && bottom.HasValue) canvas.WithBackground(top.Value, bottom.Value);
-        else if (top.HasValue) canvas.WithBackground(top.Value);
+        if (top.HasValue && bottom.HasValue) canvas.BackgroundTop(top.Value).BackgroundBottom(bottom.Value);
+        else if (top.HasValue) canvas.BackgroundTop(top.Value).BackgroundBottom(top.Value);
         else if (bottom.HasValue) {
             var exception = new PSArgumentException("BackgroundBottom requires BackgroundTop.");
             ThrowTerminatingError(new ErrorRecord(exception, "NewImageCanvasMissingBackgroundTop", ErrorCategory.InvalidArgument, null));

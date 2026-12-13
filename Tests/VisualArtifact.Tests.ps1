@@ -23,7 +23,8 @@ Describe 'ChartForgeX visual artifacts' {
             [ChartForgeX.Primitives.ChartPoint]::new(1, 12)
             [ChartForgeX.Primitives.ChartPoint]::new(2, 18)
         )
-        $chart = [ChartForgeX.Core.Chart]::Create().WithSize(320, 180).WithTitle('Requests')
+        $chart = [ChartForgeX.Core.Chart]::Create().Size(320, 180)
+        $chart.Title = 'Requests'
         [void] $chart.AddLine('API', $points, [ChartForgeX.Primitives.ChartColor]::FromHex('#2563EB'))
 
         $artifact = $chart | ConvertTo-ImageVisualArtifact -Id request-chart -AccessibleDescription 'API requests over time'
@@ -39,7 +40,7 @@ Describe 'ChartForgeX visual artifacts' {
             [ChartForgeX.Primitives.ChartPoint]::new(1, 12)
             [ChartForgeX.Primitives.ChartPoint]::new(2, 18)
         )
-        $chart = [ChartForgeX.Core.Chart]::Create().WithSize(320, 180)
+        $chart = [ChartForgeX.Core.Chart]::Create().Size(320, 180)
         [void] $chart.AddBar('API', $points, [ChartForgeX.Primitives.ChartColor]::FromHex('#0F766E'))
         $artifact = $chart | ConvertTo-ImageVisualArtifact -Id watermarked-chart
         $watermark = New-ImageVisualWatermark -Text 'INTERNAL' -Anchor Center -Opacity 0.2 -RotationDegrees -24
@@ -72,7 +73,8 @@ Describe 'ChartForgeX visual artifacts' {
     }
 
     It 'preserves declaration order and keeps repeated exports independent' {
-        $chart = [ChartForgeX.Core.Chart]::Create().WithSize(320, 180).WithTitle('Reuse')
+        $chart = [ChartForgeX.Core.Chart]::Create().Size(320, 180)
+        $chart.Title = 'Reuse'
         [void] $chart.AddBar('API', [ChartForgeX.Primitives.ChartPoint[]] @([ChartForgeX.Primitives.ChartPoint]::new(1, 12)))
         $artifact = $chart | ConvertTo-ImageVisualArtifact -Id reusable-export
         $first = New-ImageVisualWatermark -Text FIRST -Anchor TopLeft
@@ -94,7 +96,8 @@ Describe 'ChartForgeX visual artifacts' {
     }
 
     It 'accepts a prepared chart through the common static artifact contract' {
-        $chart = [ChartForgeX.Core.Chart]::Create().WithSize(320, 180).WithTitle('Prepared request count')
+        $chart = [ChartForgeX.Core.Chart]::Create().Size(320, 180)
+        $chart.Title = 'Prepared request count'
         [void] $chart.AddBar('API', [ChartForgeX.Primitives.ChartPoint[]] @([ChartForgeX.Primitives.ChartPoint]::new(1, 12)))
         $layout = [ChartForgeX.Rendering.VisualLayoutOptions]::new([ChartForgeX.Rendering.VisualSize]::new(320, 180))
         $prepared = $chart.Prepare([ChartForgeX.Rendering.VisualRenderContext]::new($layout))
@@ -122,7 +125,7 @@ Describe 'ChartForgeX visual artifacts' {
     }
 
     It 'normalizes null-only bindings and rejects mixed null watermark entries across visual cmdlets' {
-        $chart = [ChartForgeX.Core.Chart]::Create().WithSize(160, 90)
+        $chart = [ChartForgeX.Core.Chart]::Create().Size(160, 90)
         [void] $chart.AddLine('API', [ChartForgeX.Primitives.ChartPoint[]] @([ChartForgeX.Primitives.ChartPoint]::new(1, 1)))
         $artifact = $chart | ConvertTo-ImageVisualArtifact -Id null-watermark
         $artifactPath = Join-Path $TestDir 'null-watermark-artifact.svg'
@@ -144,7 +147,8 @@ Describe 'ChartForgeX visual artifacts' {
     }
 
     It 'uses the same artifact handoff for non-chart CFX canvases' {
-        $canvas = [ChartForgeX.Composition.VisualCanvas]::Create(320, 180).WithTitle('Release overview')
+        $canvas = [ChartForgeX.Composition.VisualCanvas]::Create(320, 180)
+        $canvas.Title = 'Release overview'
         $artifact = $canvas | ConvertTo-ImageVisualArtifact -Id release-overview
         $svgPath = Join-Path $TestDir 'visual-canvas-office.svg'
 
@@ -155,7 +159,7 @@ Describe 'ChartForgeX visual artifacts' {
     }
 
     It 'exposes a portable Office visual envelope without changing the artifact base type' {
-        $chart = [ChartForgeX.Core.Chart]::Create().WithSize(160, 90)
+        $chart = [ChartForgeX.Core.Chart]::Create().Size(160, 90)
         $artifact = $chart | ConvertTo-ImageVisualArtifact -Id portable-chart -Title 'Portable chart' -AccessibleDescription 'Portable chart description.'
 
         $artifact.GetType().FullName | Should -Be 'ChartForgeX.VisualArtifacts.VisualArtifact'
@@ -202,8 +206,8 @@ Describe 'ChartForgeX visual artifacts' {
     }
 
     It 'rejects multiple pipeline artifacts for one output path' {
-        $first = [ChartForgeX.Core.Chart]::Create().WithSize(120, 80) | ConvertTo-ImageVisualArtifact -Id first
-        $second = [ChartForgeX.Core.Chart]::Create().WithSize(120, 80) | ConvertTo-ImageVisualArtifact -Id second
+        $first = [ChartForgeX.Core.Chart]::Create().Size(120, 80) | ConvertTo-ImageVisualArtifact -Id first
+        $second = [ChartForgeX.Core.Chart]::Create().Size(120, 80) | ConvertTo-ImageVisualArtifact -Id second
         $path = Join-Path $TestDir 'must-not-overwrite.svg'
 
         { @($first, $second) | Export-ImageVisualArtifact -FilePath $path -ErrorAction Stop } |

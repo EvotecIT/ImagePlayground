@@ -54,7 +54,7 @@ Describe 'New-ImageVisualGrid' {
     ) {
         param($Theme)
         $blocks = @(
-            New-ImageMetricCard -Label Requests -Value 12840 -Theme $Theme
+            New-ImageMetricCard -Label Requests -Value 12840 -Theme $Theme -Status Negative -Icon Flame
             New-ImageListBlock -Title Checks -Item API, Database -Status Positive, Warning -Theme $Theme
             New-ImageTableBlock -Title Services -Column Name, Status -Row @{ Name = 'API'; Status = 'Healthy' } -Theme $Theme
             New-ImageTimelineBlock -Title Activity -Theme $Theme -ItemDefinition {
@@ -62,7 +62,9 @@ Describe 'New-ImageVisualGrid' {
             }
         )
         $grid = New-ImageVisualGrid -Content $blocks -Theme $Theme -Columns 1
-        $mode = [ChartForgeX.Themes.VisualThemeMode] $Theme
+        $blocks[0].Tone.Name | Should -BeExactly 'danger'
+        $blocks[0].Icon.Key | Should -BeExactly 'flame'
+        $mode = [ChartForgeX.ThemeMode] $Theme
         foreach ($block in $blocks) {
             $block.Options.ThemeMode | Should -Be $mode
             $grid.ThemeMode | Should -Be $mode
@@ -86,7 +88,7 @@ Describe 'New-ImageVisualGrid' {
 
     It 'preserves the caller static grid while returning detached motion' {
         $grid = [ChartForgeX.VisualBlocks.VisualGrid]::Create()
-        [void] $grid.Add('requests', [ChartForgeX.VisualBlocks.MetricCard]::Create().WithMetric('Requests', '12840'))
+        [void] $grid.Add('requests', [ChartForgeX.VisualBlocks.MetricCard]::Create().Metric('Requests', '12840'))
         $beforePath = Join-Path -Path $TestDir -ChildPath 'static-grid-before.svg'
         $afterPath = Join-Path -Path $TestDir -ChildPath 'static-grid-after.svg'
         $grid | New-ImageVisualStory -FilePath $beforePath

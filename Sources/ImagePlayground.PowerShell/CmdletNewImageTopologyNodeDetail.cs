@@ -40,7 +40,7 @@ public sealed class NewImageTopologyNodeDetailCmdlet : PSCmdlet {
             Label = Label,
             Value = Value,
             Status = Status,
-            Color = string.IsNullOrWhiteSpace(Color) ? null : Color,
+            Color = string.IsNullOrWhiteSpace(Color) ? null : ChartForgeX.Primitives.ChartColor.Parse(Color),
             IconId = string.IsNullOrWhiteSpace(IconId) ? null : IconId
         });
     }

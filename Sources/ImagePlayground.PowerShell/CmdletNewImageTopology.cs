@@ -358,9 +358,9 @@ public sealed class NewImageTopologyCmdlet : ImageCmdlet {
             chart.Viewport.Padding = Padding;
         }
         if (!chartWasProvided || IsParameterBound(nameof(Theme))) {
-            chart.WithTheme(VisualTheme.Graphite(), Theme.Equals("Dark", StringComparison.OrdinalIgnoreCase)
-                ? VisualThemeMode.Dark
-                : VisualThemeMode.Light);
+            chart.Theme(VisualTheme.Graphite()).ThemeMode(Theme.Equals("Dark", StringComparison.OrdinalIgnoreCase)
+                ? ChartForgeX.ThemeMode.Dark
+                : ChartForgeX.ThemeMode.Light);
         }
         if (Transparent.IsPresent) {
             chart.Theme = chart.Theme.Configure(builder => {
@@ -398,13 +398,15 @@ public sealed class NewImageTopologyCmdlet : ImageCmdlet {
             IncludeEdgeLabels = !NoEdgeLabels.IsPresent,
             IncludeStatusBadges = !NoStatusBadges.IsPresent,
             FitContentToViewport = FitContentToViewport.IsPresent,
-            EnableHtmlInteractions = InteractiveHtml.IsPresent,
-            EnableHtmlViewportControls = InteractiveHtml.IsPresent,
-            EnableHtmlExportControls = InteractiveHtml.IsPresent,
-            EnableHtmlScenarioControls = InteractiveHtml.IsPresent && !NoScenarioControls.IsPresent,
-            HtmlScenarioControlMode = ScenarioControlMode,
-            EnableHtmlScenarioPanel = InteractiveHtml.IsPresent && !NoScenarioPanel.IsPresent,
-            EnableHtmlScenarioUrlState = InteractiveHtml.IsPresent && ScenarioUrlState.IsPresent,
+            Html = {
+                Interactions = InteractiveHtml.IsPresent,
+                ViewportControls = InteractiveHtml.IsPresent,
+                ExportControls = InteractiveHtml.IsPresent,
+                ScenarioControls = InteractiveHtml.IsPresent && !NoScenarioControls.IsPresent,
+                ScenarioControlMode = ScenarioControlMode,
+                ScenarioPanel = InteractiveHtml.IsPresent && !NoScenarioPanel.IsPresent,
+                ScenarioUrlState = InteractiveHtml.IsPresent && ScenarioUrlState.IsPresent,
+            },
             ActiveScenarioId = string.IsNullOrWhiteSpace(ActiveScenarioId) ? null : ActiveScenarioId,
             LayoutPreset = LayoutPreset,
             IncludeLayoutDiagnosticOverlay = IncludeLayoutDiagnostics.IsPresent,
@@ -429,7 +431,7 @@ public sealed class NewImageTopologyCmdlet : ImageCmdlet {
             var presentation = chart.WithMotion(Motion, topologyOptions);
             var motionArtifact = VisualArtifact.Create("topology-motion", VisualArtifactKind.Topology, presentation);
             motionArtifact.Title = chart.Title ?? string.Empty;
-            motionArtifact.NaturalSize = new VisualArtifactSize(presentation.Width, presentation.Height);
+            motionArtifact.NaturalSize = new ChartForgeX.Rendering.VisualSize(presentation.Width, presentation.Height);
             motionArtifact.Accessibility.Language = chart.Accessibility.Language;
             if (format == StaticArtifactFormat.Svg) {
                 var svg = presentation.ToSvg();

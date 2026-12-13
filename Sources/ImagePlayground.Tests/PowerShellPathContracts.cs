@@ -20,6 +20,7 @@ using ChartForgeX.VisualArtifacts;
 using Xunit;
 using PowerShellHost = System.Management.Automation.PowerShell;
 using PlaygroundImage = global::ImagePlayground.Image;
+using ChartForgeX.VisualBlocks;
 
 namespace ImagePlayground.Tests;
 
@@ -155,7 +156,7 @@ public partial class ImagePlayground {
     [Fact]
     public void Test_PowerShell_VisualOutputsUseSessionLocation() {
         using var fixture = new PowerShellPathFixture();
-        var chart = Chart.Create().WithSize(240, 160).AddBar("Path", ChartPoints.FromValues(1, 2));
+        var chart = Chart.Create().Size(240, 160).AddBar("Path", ChartPoints.FromValues(1, 2));
         fixture.Invoke("New-ImageChart", ("Chart", chart), ("FilePath", "./chart.svg"));
         var topology = TopologyChart.Create();
         topology.Nodes.Add(new TopologyNode { Id = "path", Label = "Path" });
@@ -236,8 +237,8 @@ public partial class ImagePlayground {
     [Fact]
     public void Test_PowerShell_V2MotionPresentationExportsWithoutChangingStaticGrid() {
         using var fixture = new PowerShellPathFixture();
-        var grid = ChartForgeX.VisualBlocks.VisualGrid.Create().WithTitle("Detached motion");
-        grid.Add("requests", ChartForgeX.VisualBlocks.MetricCard.Create().WithMetric("Requests", "12840"));
+        var grid = ChartForgeX.VisualBlocks.VisualGrid.Create().Title("Detached motion");
+        grid.Add("requests", ChartForgeX.VisualBlocks.MetricCard.Create().Metric("Requests", "12840"));
         string before = grid.ToSvg();
         var motion = ChartForgeX.Motion.VisualMotionTimeline.Create().Rise("requests");
         var presentation = Assert.IsType<ChartForgeX.Motion.VisualMotionPresentation>(fixture.Invoke("New-ImageVisualStory", ("Grid", grid), ("Motion", motion), ("FilePath", "./motion.svg"), ("PassThru", true)).Single().BaseObject);
@@ -253,7 +254,7 @@ public partial class ImagePlayground {
     [Fact]
     public void Test_PowerShell_V2MotionGridReturnsTypedReusablePresentation() {
         using var fixture = new PowerShellPathFixture();
-        var item = ChartForgeX.VisualBlocks.VisualGridItem.FromBlock("requests", ChartForgeX.VisualBlocks.MetricCard.Create().WithMetric("Requests", "12840"));
+        var item = ChartForgeX.VisualBlocks.VisualGridItem.FromBlock("requests", ChartForgeX.VisualBlocks.MetricCard.Create().Metric("Requests", "12840"));
         var motion = ChartForgeX.Motion.VisualMotionTimeline.Create().Rise("requests");
         var presentation = Assert.IsType<ChartForgeX.Motion.VisualMotionPresentation>(fixture.Invoke("New-ImageVisualGrid", ("Content", new[] { item }), ("Motion", motion)).Single().BaseObject);
         motion.Add("later-target", ChartForgeX.Motion.VisualMotionEffect.Fade);
@@ -264,7 +265,7 @@ public partial class ImagePlayground {
     [Fact]
     public void Test_PowerShell_V2WatermarkExportPreservesCallerArtifactAndPassThru() {
         using var fixture = new PowerShellPathFixture();
-        var chart = Chart.Create().WithSize(240, 160).WithTitle("Caller artifact").AddBar("Requests", ChartPoints.FromValues(1, 2));
+        var chart = Chart.Create().Size(240, 160).Title("Caller artifact").AddBar("Requests", ChartPoints.FromValues(1, 2));
         var artifact = chart.ToVisualArtifact();
         artifact.Metadata.Add("caller", "preserved");
         string before = artifact.ToSvg();
@@ -331,7 +332,7 @@ public partial class ImagePlayground {
     [InlineData("default", "default")]
     public void Test_PowerShell_InteractiveTopologyMotionUsesTheSelectedHostScenarioUnlessExplicitlyOverridden(string? explicitScenario, string expectedSource) {
         using var fixture = new PowerShellPathFixture();
-        var chart = TopologyChart.Create().WithViewport(500, 260).WithLayout(TopologyLayoutMode.Manual)
+        var chart = TopologyChart.Create().Viewport(new TopologyViewport(500, 260)).LayoutMode(TopologyLayoutMode.Manual)
             .AddNode("a", "API", 20, 40, width: 100, height: 60)
             .AddNode("b", "Worker", 300, 40, width: 100, height: 60)
             .AddNode("c", "Data", 300, 160, width: 100, height: 60)

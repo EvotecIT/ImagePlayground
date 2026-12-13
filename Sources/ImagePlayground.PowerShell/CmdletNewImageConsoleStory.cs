@@ -152,7 +152,7 @@ public sealed class NewImageConsoleStoryCmdlet : PSCmdlet {
     [Parameter(ParameterSetName = TranscriptSet)]
     [Parameter(ParameterSetName = ContentSet)]
     [Parameter(ParameterSetName = StepSet)]
-    public VisualThemeMode? ThemeMode { get; set; }
+    public ImageThemeMode? ThemeMode { get; set; }
 
     /// <summary>Optional terminal cursor and title-bar overrides, independent of the shared palette.</summary>
     [Parameter(ParameterSetName = TranscriptSet)]
@@ -315,7 +315,7 @@ public sealed class NewImageConsoleStoryCmdlet : PSCmdlet {
 
     private TerminalStory BuildStory() {
         if (ParameterSetName == StoryScriptSet) {
-            var story = TerminalStory.Create().WithTheme(VisualTheme.Graphite(), VisualThemeMode.Dark);
+            var story = TerminalStory.Create().Theme(VisualTheme.Graphite()).ThemeMode(ChartForgeX.ThemeMode.Dark);
             foreach (var result in StoryScript!.Invoke(story)) {
                 var value = result is PSObject psObject ? psObject.BaseObject : result;
                 if (value is TerminalStory returnedStory) {
@@ -384,24 +384,24 @@ public sealed class NewImageConsoleStoryCmdlet : PSCmdlet {
 
     private TerminalStory ConfigureStory() {
         var story = TerminalStory.Create()
-            .WithTitle(Title)
-            .WithDialect(Dialect, CustomPrompt)
-            .WithWorkingDirectory(WorkingDirectory)
-            .WithTheme(Palette ?? ConsoleStoryPaletteResolver.Resolve(Theme), ThemeMode ?? ConsoleStoryPaletteResolver.ResolveMode(Theme))
-            .WithWindowStyle(WindowStyle)
-            .WithWidth(Width)
-            .WithTypography(FontSize, LineHeight)
-            .WithPlaybackSpeed(Speed)
-            .WithFinalPrompt(!NoFinalPrompt.IsPresent)
-            .WithPngOutputScale(PngOutputScale);
+            .Title(Title)
+            .Dialect(Dialect, CustomPrompt)
+            .WorkingDirectory(WorkingDirectory)
+            .Theme(Palette ?? ConsoleStoryPaletteResolver.Resolve(Theme)).ThemeMode((ThemeMode ?? ConsoleStoryPaletteResolver.ResolveMode(Theme)).ToChartThemeMode())
+            .WindowStyle(WindowStyle)
+            .Width(Width)
+            .Typography(FontSize, LineHeight)
+            .PlaybackSpeed(Speed)
+            .ShowFinalPrompt(!NoFinalPrompt.IsPresent)
+            .RasterScale(PngOutputScale);
 
         var initialDelay = MyInvocation.BoundParameters.ContainsKey(nameof(InitialDelaySeconds)) ? InitialDelaySeconds : story.InitialDelaySeconds;
         var charactersPerSecond = MyInvocation.BoundParameters.ContainsKey(nameof(TypingSpeed)) ? TypingSpeed : story.CharactersPerSecond;
         var lineDelay = MyInvocation.BoundParameters.ContainsKey(nameof(LineDelaySeconds)) ? LineDelaySeconds : story.LineDelaySeconds;
-        if (Style != null) story.WithStyle(Style);
-        story.WithTiming(initialDelay, charactersPerSecond, lineDelay);
+        if (Style != null) story.Style(Style);
+        story.InitialDelaySeconds(initialDelay).CharactersPerSecond(charactersPerSecond).LineDelaySeconds(lineDelay);
         if (MyInvocation.BoundParameters.ContainsKey(nameof(TabHoldSeconds))) {
-            story.WithTabHold(TabHoldSeconds);
+            story.TabHoldSeconds(TabHoldSeconds);
         }
         return story;
     }
@@ -434,11 +434,11 @@ public sealed class NewImageConsoleStoryCmdlet : PSCmdlet {
 
     private TerminalStoryAnimationOptions BuildAnimationOptions() {
         return TerminalStoryAnimationOptions.Create()
-            .WithFramesPerSecond(FramesPerSecond)
-            .WithEndHold(EndHoldSeconds)
-            .WithOutputScale(AnimationScale)
-            .WithMaximumFrames(MaximumFrames)
-            .WithLoop(!NoLoop.IsPresent);
+            .FramesPerSecond(FramesPerSecond)
+            .EndHoldSeconds(EndHoldSeconds)
+            .OutputScale(AnimationScale)
+            .MaximumFrames(MaximumFrames)
+            .Loop(!NoLoop.IsPresent);
     }
 
 }

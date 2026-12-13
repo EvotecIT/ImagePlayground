@@ -163,7 +163,7 @@ public sealed class NewImageVisualStoryCmdlet : PSCmdlet {
 
     private VisualGrid BuildGrid() {
         if (StoryScript != null) {
-            var grid = VisualGrid.Create().WithTheme(ChartThemeResolver.Resolve(ChartTheme.Default), ChartThemeResolver.ResolveMode(ChartTheme.Default));
+            var grid = VisualGrid.Create().Theme(ChartThemeResolver.Resolve(ChartTheme.Default)).ThemeMode(ChartThemeResolver.ResolveMode(ChartTheme.Default));
             foreach (var result in StoryScript.Invoke(grid)) {
                 var value = result is PSObject psObject ? psObject.BaseObject : result;
                 if (value is VisualGrid returnedGrid) {

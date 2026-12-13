@@ -23,7 +23,7 @@ public sealed class NewImageConsoleStoryPauseCmdlet : PSCmdlet {
         WriteObject(new ImageConsoleStoryStep(
             TerminalStoryStepKind.Pause,
             string.Empty,
-            TerminalTextTone.Default,
+            ImageConsoleTextTone.Default,
             Seconds,
             null));
     }

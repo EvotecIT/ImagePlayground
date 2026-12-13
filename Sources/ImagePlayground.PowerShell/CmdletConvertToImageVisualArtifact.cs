@@ -9,6 +9,7 @@ using ChartForgeX.Terminal;
 using ChartForgeX.Topology;
 using ChartForgeX.VisualArtifacts;
 using ChartForgeX.VisualBlocks;
+using ChartForgeX.Accessibility;
 
 namespace ImagePlayground.PowerShell;
 
@@ -93,9 +94,9 @@ public sealed class ConvertToImageVisualArtifactCmdlet : PSCmdlet {
             artifact.Subtitle = Subtitle.Trim();
         }
         if (Decorative.IsPresent) {
-            artifact.Accessibility.AsDecorative();
+            artifact.Accessibility.Decorative();
         } else if (!string.IsNullOrWhiteSpace(AccessibleName)) {
-            artifact.Accessibility.WithTextAlternative(
+            artifact.Accessibility.TextAlternative(
                 AccessibleName,
                 string.IsNullOrWhiteSpace(AccessibleDescription) ? null : AccessibleDescription,
                 string.IsNullOrWhiteSpace(Language) ? null : Language);

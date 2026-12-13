@@ -72,7 +72,8 @@ Describe 'New-ImageCanvas' {
         $canvas = [ChartForgeX.Composition.VisualCanvas]::Create(368, 240)
         $customColor = [ChartForgeX.Primitives.ChartColor]::FromHex('#ABCDEF')
         $canvas.Theme = $canvas.Theme.Configure({ param($builder) $builder.Dark.Foreground = $customColor })
-        [void] $canvas.WithBackground([ChartForgeX.Primitives.ChartColor]::FromHex('#123456'))
+        $canvas.BackgroundTop = [ChartForgeX.Primitives.ChartColor]::FromHex('#123456')
+        $canvas.BackgroundBottom = $canvas.BackgroundTop
         $exported = $canvas | New-ImageCanvas -FilePath (Join-Path -Path $TestDir -ChildPath 'custom-canvas.svg') -PassThru
 
         [object]::ReferenceEquals($canvas, $exported) | Should -BeTrue

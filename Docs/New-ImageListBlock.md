@@ -11,7 +11,7 @@ Creates a visual list block.
 ## SYNTAX
 ### __AllParameterSets
 ```powershell
-New-ImageListBlock [-Item] <string[]> [-Value <string[]>] [-Status <VisualStatus[]>] [-Checked <bool[]>] [-Title <string>] [-Subtitle <string>] [-Marker <VisualListMarker>] [-Dense] [-Width <int>] [-Height <int>] [-Theme <ChartTheme>] [<CommonParameters>]
+New-ImageListBlock [-Item] <string[]> [-Value <string[]>] [-Status <ImageVisualStatus[]>] [-Checked <bool[]>] [-Title <string>] [-Subtitle <string>] [-Marker <VisualListMarker>] [-Dense] [-Width <int>] [-Height <int>] [-Theme <ChartTheme>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -105,7 +105,7 @@ List marker style.
 Type: VisualListMarker
 Parameter Sets: __AllParameterSets
 Aliases: None
-Possible values: None, Bullet, Number, Check, Status
+Possible values: None, Bullet, Number, Check, Tone
 
 Required: False
 Position: named
@@ -118,7 +118,7 @@ Accept wildcard characters: False
 Optional semantic statuses matching the item count.
 
 ```yaml
-Type: VisualStatus[]
+Type: ImageVisualStatus[]
 Parameter Sets: __AllParameterSets
 Aliases: None
 Possible values: None, Neutral, Positive, Warning, Negative, Info

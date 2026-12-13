@@ -23,7 +23,7 @@ public partial class ImagePlayground {
     [InlineData("Dark")]
     public void Test_PowerShell_CanvasThemeBindingsPreserveInheritedAndExplicitText(string theme) {
         using var fixture = new PowerShellPathFixture();
-        var mode = theme == "Dark" ? VisualThemeMode.Dark : VisualThemeMode.Light;
+        var mode = theme == "Dark" ? ChartForgeX.ThemeMode.Dark : ChartForgeX.ThemeMode.Light;
         var tokens = VisualTheme.Graphite().Resolve(mode);
         var inherited = Assert.IsType<VisualCanvasTextLayer>(fixture.Invoke("New-ImageCanvasText",
             ("X", 12), ("Y", 8), ("Width", 320), ("Text", "Service health"), ("FontSize", 20)).Single().BaseObject);
@@ -48,7 +48,7 @@ public partial class ImagePlayground {
         fixture.Invoke("New-ImageCanvas", ("Canvas", canvas), ("FilePath", "./canvas.png"));
         fixture.AssertImageOutput("canvas.png", 368, 120);
         using var actual = global::ImagePlayground.Image.Load(Path.Combine(fixture.Location, "canvas.png"));
-        var expected = VisualCanvas.Create(368, 120).WithTheme(VisualTheme.Graphite(), mode).WithBackground(ChartColor.FromHex("#334455"));
+        var expected = VisualCanvas.Create(368, 120).Theme(VisualTheme.Graphite()).ThemeMode(mode).BackgroundTop(ChartColor.FromHex("#334455")).BackgroundBottom(ChartColor.FromHex("#334455"));
         expected.AddLayer(new VisualCanvasTextLayer(12, 8, 320, "Service health", 20, tokens.Foreground));
         expected.AddLayer(white).AddLayer(transparent);
         Assert.Equal(expected.ToRgbaImage().Pixels, actual.Raster.GetPixels());
@@ -57,7 +57,7 @@ public partial class ImagePlayground {
     [Fact]
     public void Test_PowerShell_CanvasKeepsCallerThemeUntilExplicitlyOverridden() {
         using var fixture = new PowerShellPathFixture();
-        var canvas = VisualCanvas.Create(368, 120).WithBackground(ChartColor.FromHex("#123456"));
+        var canvas = VisualCanvas.Create(368, 120).BackgroundTop(ChartColor.FromHex("#123456")).BackgroundBottom(ChartColor.FromHex("#123456"));
         canvas.Theme = canvas.Theme.Configure(builder => builder.Dark.Foreground = ChartColor.FromHex("#ABCDEF"));
         canvas.AddLayer(new VisualCanvasTextLayer(12, 8, 320, "Caller theme", 20));
         var preserved = fixture.Invoke("New-ImageCanvas", ("Canvas", canvas), ("FilePath", "./preserved.svg"), ("PassThru", true)).Single().BaseObject;
@@ -65,14 +65,14 @@ public partial class ImagePlayground {
         Assert.Equal("#ABCDEF", canvas.Theme.Resolve(canvas.ThemeMode).Foreground.ToCss());
         Assert.Equal("#123456", canvas.BackgroundTop.ToCss());
         fixture.Invoke("New-ImageCanvas", ("Canvas", canvas), ("Theme", "Light"), ("FilePath", "./overridden.svg"));
-        Assert.Equal(VisualThemeMode.Light, canvas.ThemeMode);
-        Assert.Equal(VisualTheme.Graphite().Resolve(VisualThemeMode.Light).Foreground, canvas.Theme.Resolve(canvas.ThemeMode).Foreground);
+        Assert.Equal(ChartForgeX.ThemeMode.Light, canvas.ThemeMode);
+        Assert.Equal(VisualTheme.Graphite().Resolve(ChartForgeX.ThemeMode.Light).Foreground, canvas.Theme.Resolve(canvas.ThemeMode).Foreground);
     }
 
     [Fact]
     public void Test_PowerShell_ChartHeadingsArePreservedOverriddenAndExplicitlyCleared() {
         using var fixture = new PowerShellPathFixture();
-        var chart = Chart.Create().WithSize(368, 280).WithTitle("Weekly builds").WithSubtitle("Completed pipeline runs")
+        var chart = Chart.Create().Size(368, 280).Title("Weekly builds").Subtitle("Completed pipeline runs")
             .AddBar("Builds", ChartPoints.FromValues(1, 2));
         var preserved = fixture.Invoke("New-ImageChart", ("Chart", chart), ("FilePath", "./preserved.svg"), ("PassThru", true)).Single().BaseObject;
         Assert.Same(chart, preserved);
@@ -93,7 +93,7 @@ public partial class ImagePlayground {
     [InlineData("Dark", true)]
     public void Test_PowerShell_TopologyUsesCanonicalThemeAndSemanticStatus(string theme, bool transparent) {
         using var fixture = new PowerShellPathFixture();
-        var mode = theme == "Dark" ? VisualThemeMode.Dark : VisualThemeMode.Light;
+        var mode = theme == "Dark" ? ChartForgeX.ThemeMode.Dark : ChartForgeX.ThemeMode.Light;
         var tokens = VisualTheme.Graphite().Resolve(mode);
         var chart = Assert.IsType<TopologyChart>(fixture.Invoke("New-ImageTopology",
             ("TopologyDefinition", ScriptBlock.Create("New-ImageTopologyNode -Id api -Label API -Kind Service -Status Healthy")),
@@ -113,14 +113,14 @@ public partial class ImagePlayground {
     public void Test_PowerShell_TransparentTopologyKeepsCallerModeAndPaletteWithoutChangingSharedTheme() {
         using var fixture = new PowerShellPathFixture();
         var theme = VisualTheme.Graphite().Configure(builder => builder.Dark.Foreground = ChartColor.FromHex("#ABCDEF"));
-        var chart = TopologyChart.Create().WithTheme(theme, VisualThemeMode.Dark);
+        var chart = TopologyChart.Create().Theme(theme).ThemeMode(ChartForgeX.ThemeMode.Dark);
         chart.Nodes.Add(new TopologyNode { Id = "api", Label = "API" });
         fixture.Invoke("New-ImageTopology", ("Chart", chart), ("Transparent", true), ("FilePath", "./transparent.svg"));
 
-        Assert.Equal(VisualThemeMode.Dark, chart.ThemeMode);
+        Assert.Equal(ChartForgeX.ThemeMode.Dark, chart.ThemeMode);
         Assert.Equal(ChartColor.FromHex("#ABCDEF"), chart.Theme.Resolve(chart.ThemeMode).Foreground);
-        Assert.Equal(theme.Resolve(VisualThemeMode.Dark).Background.WithOpacity(0), chart.Theme.Resolve(chart.ThemeMode).Background);
-        Assert.Equal(VisualTheme.Graphite().Resolve(VisualThemeMode.Dark).Background, theme.Resolve(VisualThemeMode.Dark).Background);
+        Assert.Equal(theme.Resolve(ChartForgeX.ThemeMode.Dark).Background.WithOpacity(0), chart.Theme.Resolve(chart.ThemeMode).Background);
+        Assert.Equal(VisualTheme.Graphite().Resolve(ChartForgeX.ThemeMode.Dark).Background, theme.Resolve(ChartForgeX.ThemeMode.Dark).Background);
     }
 
     [Theory]
@@ -128,7 +128,7 @@ public partial class ImagePlayground {
     [InlineData("Dark")]
     public void Test_PowerShell_TerminalThemePreservesExplicitPaletteOverrides(string theme) {
         using var fixture = new PowerShellPathFixture();
-        var mode = theme == "Dark" ? VisualThemeMode.Dark : VisualThemeMode.Light;
+        var mode = theme == "Dark" ? ChartForgeX.ThemeMode.Dark : ChartForgeX.ThemeMode.Light;
         var expected = VisualTheme.Graphite().Resolve(mode);
         var content = ScriptBlock.Create("New-ImageConsoleStoryCommand -Text Get-Date; New-ImageConsoleStoryOutput -Text Ready -Style Success");
         var story = Assert.IsType<TerminalStory>(fixture.Invoke("New-ImageConsoleStory", ("Theme", theme), ("Content", content)).Single().BaseObject);
@@ -139,7 +139,7 @@ public partial class ImagePlayground {
         var customized = Assert.IsType<TerminalStory>(fixture.Invoke("New-ImageConsoleStory", ("Theme", theme), ("Palette", palette), ("Content", content)).Single().BaseObject);
         Assert.Equal("#9F1239", customized.Theme.Resolve(customized.ThemeMode).Accent.ToCss());
         Assert.Equal(expected.ElevatedSurface, customized.Theme.Resolve(customized.ThemeMode).ElevatedSurface);
-        Assert.Equal("#9F1239", palette.Resolve(mode == VisualThemeMode.Light ? VisualThemeMode.Dark : VisualThemeMode.Light).Accent.ToCss());
+        Assert.Equal("#9F1239", palette.Resolve(mode == ChartForgeX.ThemeMode.Light ? ChartForgeX.ThemeMode.Dark : ChartForgeX.ThemeMode.Light).Accent.ToCss());
         Assert.Contains("Ready", customized.ToSvg());
     }
 
@@ -148,11 +148,11 @@ public partial class ImagePlayground {
         using var fixture = new PowerShellPathFixture();
         var story = Assert.IsType<TerminalStory>(fixture.Invoke("New-ImageConsoleStory",
             ("StoryScript", ScriptBlock.Create("param($Console) [void]$Console.Command('Get-Date').Output('Ready')"))).Single().BaseObject);
-        Assert.Equal(VisualThemeMode.Dark, story.ThemeMode);
-        Assert.Equal(VisualTheme.Graphite().Resolve(VisualThemeMode.Dark).ElevatedSurface, story.Theme.Resolve(story.ThemeMode).ElevatedSurface);
+        Assert.Equal(ChartForgeX.ThemeMode.Dark, story.ThemeMode);
+        Assert.Equal(VisualTheme.Graphite().Resolve(ChartForgeX.ThemeMode.Dark).ElevatedSurface, story.Theme.Resolve(story.ThemeMode).ElevatedSurface);
         var customized = Assert.IsType<TerminalStory>(fixture.Invoke("New-ImageConsoleStory",
-            ("StoryScript", ScriptBlock.Create("param($Console) [void]$Console.WithTheme([ChartForgeX.Terminal.TerminalThemes]::Ubuntu()).Output('Ready')"))).Single().BaseObject);
-        Assert.Equal(TerminalThemes.Ubuntu().Resolve(VisualThemeMode.Dark).ElevatedSurface, customized.Theme.Resolve(customized.ThemeMode).ElevatedSurface);
+            ("StoryScript", ScriptBlock.Create("param($Console) $Console.Theme = [ChartForgeX.Terminal.TerminalThemes]::Ubuntu(); [void]$Console.Output('Ready')"))).Single().BaseObject);
+        Assert.Equal(TerminalThemes.Ubuntu().Resolve(ChartForgeX.ThemeMode.Dark).ElevatedSurface, customized.Theme.Resolve(customized.ThemeMode).ElevatedSurface);
     }
 
     [Fact]
@@ -160,13 +160,13 @@ public partial class ImagePlayground {
         using var fixture = new PowerShellPathFixture();
         var style = new TerminalStyleOptions { Cursor = ChartColor.FromHex("#9F1239"), HeaderBackground = ChartColor.FromHex("#CCDDEE") };
         var tab = fixture.Invoke("New-ImageConsoleStoryTab", ("Id", "initial"), ("Active", true),
-            ("Profile", "PowerShell"), ("ThemeMode", VisualThemeMode.Light), ("Style", style)).Single().BaseObject;
+            ("Profile", "PowerShell"), ("ThemeMode", 0), ("Style", style)).Single().BaseObject;
         var output = fixture.Invoke("New-ImageConsoleStoryOutput", ("Text", "Ready")).Single().BaseObject;
         style.Cursor = ChartColor.Black;
         var story = Assert.IsType<TerminalStory>(fixture.Invoke("New-ImageConsoleStory", ("Step", new[] { tab, output })).Single().BaseObject);
 
-        Assert.Equal(VisualThemeMode.Light, story.ThemeMode);
-        Assert.Equal(TerminalThemes.PowerShell().Resolve(VisualThemeMode.Light).ElevatedSurface, story.Theme.Resolve(story.ThemeMode).ElevatedSurface);
+        Assert.Equal(ChartForgeX.ThemeMode.Light, story.ThemeMode);
+        Assert.Equal(TerminalThemes.PowerShell().Resolve(ChartForgeX.ThemeMode.Light).ElevatedSurface, story.Theme.Resolve(story.ThemeMode).ElevatedSurface);
         Assert.Equal(ChartColor.FromHex("#9F1239"), story.Style.Cursor);
         Assert.Equal(ChartColor.FromHex("#CCDDEE"), story.Style.HeaderBackground);
         Assert.Contains("#9F1239", story.ToSvg());
@@ -177,11 +177,11 @@ public partial class ImagePlayground {
     [InlineData(true)]
     public void Test_PowerShell_VisualGridStoryKeepsAuthoredTheme(bool custom) {
         using var fixture = new PowerShellPathFixture();
-        var script = "param($Story) " + (custom ? "[void]$Story.WithTheme([ChartForgeX.Themes.VisualTheme]::Graphite(), [ChartForgeX.Themes.VisualThemeMode]::Dark); " : "")
-            + "[void]$Story.Add([ChartForgeX.VisualBlocks.MetricCard]::Create().WithMetric('Ready','Yes'))";
+        var script = "param($Story) " + (custom ? "$Story.Theme = [ChartForgeX.Themes.VisualTheme]::Graphite(); $Story.ThemeMode = [ChartForgeX.ThemeMode]::Dark; " : "")
+            + "[void]$Story.Add([ChartForgeX.VisualBlocks.MetricCard]::Create().Metric('Ready','Yes'))";
         var grid = Assert.IsType<ChartForgeX.VisualBlocks.VisualGrid>(fixture.Invoke("New-ImageVisualStory",
             ("StoryScript", ScriptBlock.Create(script)), ("FilePath", "./story.svg"), ("PassThru", true)).Single().BaseObject);
-        var mode = custom ? VisualThemeMode.Dark : VisualThemeMode.Light;
+        var mode = custom ? ChartForgeX.ThemeMode.Dark : ChartForgeX.ThemeMode.Light;
         var expected = VisualTheme.Graphite().Resolve(mode);
         Assert.NotNull(grid.Theme);
         Assert.Equal(mode, grid.ThemeMode);
@@ -203,10 +203,10 @@ public partial class ImagePlayground {
         };
         if (light) {
             parameters.Add(("Theme", VisualTheme.Graphite()));
-            parameters.Add(("ThemeMode", VisualThemeMode.Light));
+            parameters.Add(("ThemeMode", 0));
         }
         var story = Assert.IsType<VisualStory>(fixture.Invoke("New-ImageStory", parameters.ToArray()).Single().BaseObject);
-        var mode = light ? VisualThemeMode.Light : VisualThemeMode.Dark;
+        var mode = light ? ChartForgeX.ThemeMode.Light : ChartForgeX.ThemeMode.Dark;
         Assert.Equal(mode, story.ThemeMode);
         Assert.Equal(VisualTheme.Graphite().Resolve(mode).Background, story.Theme.Resolve(story.ThemeMode).Background);
         Assert.Contains("Ready", File.ReadAllText(Path.Combine(fixture.Location, "authored.svg")));

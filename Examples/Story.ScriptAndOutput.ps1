@@ -162,7 +162,7 @@ if ($OutputText.Length -eq 0) {
     $outcome = New-ImageStoryOutcome -Id captured -Label 'The captured run produced no output.' -PanelId terminal
 }
 
-$light = $ColorMode -eq 'Light'
+$themeMode = [ChartForgeX.ThemeMode] $ColorMode
 $theme = switch ($Appearance) {
     'MacOS' { [ChartForgeX.Stories.VisualStoryThemes]::MacOS() }
     'Windows' { [ChartForgeX.Stories.VisualStoryThemes]::Windows() }
@@ -170,17 +170,17 @@ $theme = switch ($Appearance) {
     'Graphite' { [ChartForgeX.Themes.VisualTheme]::Graphite() }
 }
 $style = switch ($Appearance) {
-    'MacOS' { [ChartForgeX.Stories.VisualStoryStyleOptions]::MacOS($light) }
-    'Windows' { [ChartForgeX.Stories.VisualStoryStyleOptions]::Windows($light) }
-    'Linux' { [ChartForgeX.Stories.VisualStoryStyleOptions]::Linux($light) }
+    'MacOS' { [ChartForgeX.Stories.VisualStoryStyleOptions]::MacOS($themeMode) }
+    'Windows' { [ChartForgeX.Stories.VisualStoryStyleOptions]::Windows($themeMode) }
+    'Linux' { [ChartForgeX.Stories.VisualStoryStyleOptions]::Linux($themeMode) }
     'Graphite' { [ChartForgeX.Stories.VisualStoryStyleOptions]::new() }
 }
 foreach ($format in $layouts) {
-    $story = [ChartForgeX.Stories.VisualStory]::Create($Title).
-        WithFormat([ChartForgeX.Stories.VisualStoryFormat] $format, $ShortSide).
-        WithTheme($theme, [ChartForgeX.Themes.VisualThemeMode] $ColorMode).
-        WithStyle($style).
-        WithDescription('PowerShell source writing followed by captured output with authored replay timing.')
+    $story = [ChartForgeX.Stories.VisualStory]::Create($Title).Format([ChartForgeX.Stories.VisualStoryFormat] $format, $ShortSide)
+    $story.Theme = $theme
+    $story.ThemeMode = $themeMode
+    $story.Style = $style
+    $story.Description = 'PowerShell source writing followed by captured output with authored replay timing.'
     foreach ($scene in $scenes) {
         $nativeScene = $story.Scene($scene.Id, $scene.Title, $scene.DurationSeconds, $scene.Layout)
         foreach ($panel in $scene.Panels) {
