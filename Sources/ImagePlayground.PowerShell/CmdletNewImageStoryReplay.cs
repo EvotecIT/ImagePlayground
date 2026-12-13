@@ -67,11 +67,11 @@ public sealed class NewImageStoryReplayCmdlet : PSCmdlet {
                     break;
                 }
                 case StoryReplayEventKind.Output: {
-                    replay.Output(at, Required<string>(item, "Text"), Optional(item, "Tone", TerminalTextTone.Default));
+                    replay.Output(at, Required<string>(item, "Text"), Optional(item, "Tone", ImageConsoleTextTone.Default).ToChartTone());
                     break;
                 }
                 case StoryReplayEventKind.ReplaceLine: {
-                    replay.ReplaceLine(at, Required<string>(item, "Text"), Optional(item, "Tone", TerminalTextTone.Default));
+                    replay.ReplaceLine(at, Required<string>(item, "Text"), Optional(item, "Tone", ImageConsoleTextTone.Default).ToChartTone());
                     break;
                 }
                 case StoryReplayEventKind.Clear: {

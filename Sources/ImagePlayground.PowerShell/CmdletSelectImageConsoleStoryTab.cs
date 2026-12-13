@@ -31,7 +31,7 @@ public sealed class SelectImageConsoleStoryTabCmdlet : PSCmdlet {
         WriteObject(new ImageConsoleStoryStep(
             TerminalStoryStepKind.SelectTab,
             string.Empty,
-            TerminalTextTone.Default,
+            ImageConsoleTextTone.Default,
             TransitionSeconds,
             null,
             Id));

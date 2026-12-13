@@ -10,7 +10,7 @@ public sealed class ImageConsoleStoryStep {
     internal ImageConsoleStoryStep(
         TerminalStoryStepKind kind,
         string text,
-        TerminalTextTone tone,
+        ImageConsoleTextTone tone,
         double durationSeconds,
         TerminalTable? table,
         string tabId = "",
@@ -18,10 +18,10 @@ public sealed class ImageConsoleStoryStep {
         TerminalDialect tabDialect = TerminalDialect.PowerShell,
         string tabWorkingDirectory = "",
         VisualTheme? tabTheme = null,
-        TerminalTabIcon tabIcon = TerminalTabIcon.Terminal,
+        ImageConsoleTabIcon tabIcon = ImageConsoleTabIcon.Terminal,
         string tabCustomPrompt = "",
         bool isInitialTab = false,
-        VisualThemeMode tabThemeMode = VisualThemeMode.Dark,
+        ImageThemeMode tabThemeMode = ImageThemeMode.Dark,
         TerminalStyleOptions? tabStyle = null) {
         Kind = kind;
         Text = text;
@@ -47,7 +47,7 @@ public sealed class ImageConsoleStoryStep {
     public string Text { get; }
 
     /// <summary>Gets the semantic output tone.</summary>
-    public TerminalTextTone Tone { get; }
+    public ImageConsoleTextTone Tone { get; }
 
     /// <summary>Gets the explicit command or pause duration.</summary>
     public double DurationSeconds { get; }
@@ -71,14 +71,14 @@ public sealed class ImageConsoleStoryStep {
     public VisualTheme? TabTheme { get; }
 
     /// <summary>Gets the explicit appearance carried by a tab step.</summary>
-    public VisualThemeMode TabThemeMode { get; }
+    public ImageThemeMode TabThemeMode { get; }
 
     private readonly TerminalStyleOptions? _tabStyle;
     /// <summary>Gets an independent copy of the cursor and title-bar options carried by a tab step.</summary>
     public TerminalStyleOptions? TabStyle => _tabStyle?.Clone();
 
     /// <summary>Gets the semantic icon carried by an open-tab step.</summary>
-    public TerminalTabIcon TabIcon { get; }
+    public ImageConsoleTabIcon TabIcon { get; }
 
     /// <summary>Gets the custom prompt carried by an open-tab step.</summary>
     public string TabCustomPrompt { get; }
@@ -96,7 +96,7 @@ public sealed class ImageConsoleStoryStep {
                 story.Command(Text, DurationSeconds);
                 break;
             case TerminalStoryStepKind.Output:
-                story.Output(Text, Tone);
+                story.Output(Text, Tone.ToChartTone());
                 break;
             case TerminalStoryStepKind.Blank:
                 story.Blank();
@@ -114,22 +114,22 @@ public sealed class ImageConsoleStoryStep {
                     TabDialect,
                     TabWorkingDirectory,
                     TabTheme ?? throw new InvalidOperationException("Console story tab steps require a palette."),
-                    TabIcon,
+                    TabIcon.ToChartIcon(),
                     string.IsNullOrEmpty(TabCustomPrompt) ? null : TabCustomPrompt,
-                    TabThemeMode, TabStyle);
+                    TabThemeMode.ToChartThemeMode(), TabStyle);
                 break;
             case TerminalStoryStepKind.OpenTab:
                 var theme = TabTheme ?? throw new InvalidOperationException("Console story tab steps require a palette.");
                 if (IsInitialTab) {
-                    story.WithInitialTab(
+                    story.InitialTab(
                         TabId,
                         TabTitle,
                         TabDialect,
                         TabWorkingDirectory,
                         theme,
-                        TabIcon,
+                        TabIcon.ToChartIcon(),
                         string.IsNullOrEmpty(TabCustomPrompt) ? null : TabCustomPrompt,
-                        TabThemeMode, TabStyle);
+                        TabThemeMode.ToChartThemeMode(), TabStyle);
                 } else {
                     story.OpenTab(
                         TabId,
@@ -137,9 +137,9 @@ public sealed class ImageConsoleStoryStep {
                         TabDialect,
                         TabWorkingDirectory,
                         theme,
-                        TabIcon,
+                        TabIcon.ToChartIcon(),
                         string.IsNullOrEmpty(TabCustomPrompt) ? null : TabCustomPrompt,
-                        DurationSeconds, TabThemeMode, TabStyle);
+                        DurationSeconds, TabThemeMode.ToChartThemeMode(), TabStyle);
                 }
                 break;
             case TerminalStoryStepKind.SelectTab:

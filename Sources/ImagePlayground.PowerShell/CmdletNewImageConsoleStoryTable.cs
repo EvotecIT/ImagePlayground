@@ -59,7 +59,7 @@ public sealed class NewImageConsoleStoryTableCmdlet : PSCmdlet {
             ThrowTerminatingError(new ErrorRecord(exception, "NewImageConsoleStoryTableHeaderCount", ErrorCategory.InvalidArgument, Header));
         }
 
-        var table = TerminalTable.Create().WithColumns(columns);
+        var table = TerminalTable.Create().Columns(columns);
         ApplyAlignment(table, columns);
 
         foreach (var row in _rows) {
@@ -73,7 +73,7 @@ public sealed class NewImageConsoleStoryTableCmdlet : PSCmdlet {
         WriteObject(new ImageConsoleStoryStep(
             TerminalStoryStepKind.Table,
             string.Empty,
-            TerminalTextTone.Default,
+            ImageConsoleTextTone.Default,
             0,
             table));
     }

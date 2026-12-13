@@ -20,8 +20,10 @@ Describe 'New-ImageVisualStory' {
 
         $story = New-ImageVisualStory -StoryScript {
             param($Story)
-            [void] $Story.WithTitle('Engineering signal').WithSubtitle('Reusable visual storytelling').WithColumns(1)
-            $metric = [ChartForgeX.VisualBlocks.MetricCard]::Create().WithMetric('Projects', '126')
+            $Story.Title = 'Engineering signal'
+            $Story.Subtitle = 'Reusable visual storytelling'
+            $Story.Columns = 1
+            $metric = [ChartForgeX.VisualBlocks.MetricCard]::Create().Metric('Projects', '126')
             [void] $Story.Add('projects', $metric)
         } -MotionDefinition {
             New-ImageVisualMotionCue -TargetId title -Effect Reveal -DurationSeconds 0.9
@@ -46,8 +48,10 @@ Describe 'New-ImageVisualStory' {
             Remove-Item -Path $file
         }
 
-        $grid = [ChartForgeX.VisualBlocks.VisualGrid]::Create().WithTitle('Static fallback')
-        [void] $grid.Add('metric', [ChartForgeX.VisualBlocks.MetricCard]::Create().WithMetric('Ready', 'Yes'))
+        $grid = [ChartForgeX.VisualBlocks.VisualGrid]::Create()
+
+        $grid.Title = 'Static fallback'
+        [void] $grid.Add('metric', [ChartForgeX.VisualBlocks.MetricCard]::Create().Metric('Ready', 'Yes'))
         $motion = [ChartForgeX.Motion.VisualMotionTimeline]::Create().Rise('metric')
         $story = $grid | New-ImageVisualStory -Motion $motion -FilePath $file -PassThru
 
@@ -69,7 +73,7 @@ Describe 'New-ImageVisualStory' {
                 New-ImageVisualStory -StoryScript {
                     param($Story)
                     $global:ImagePlaygroundVisualStoryPathInvoked = $true
-                    [void] $Story.Add([ChartForgeX.VisualBlocks.MetricCard]::Create().WithMetric('Ready', 'Yes'))
+                    [void] $Story.Add([ChartForgeX.VisualBlocks.MetricCard]::Create().Metric('Ready', 'Yes'))
                 } -FilePath $file
             } | Should -Throw
 
@@ -110,7 +114,8 @@ Describe 'New-ImageVisualStory' {
 
         $customGrid = New-ImageVisualStory -StoryScript {
             param($Story)
-            [void] $Story.WithTheme([ChartForgeX.Themes.VisualTheme]::Graphite(), [ChartForgeX.Themes.VisualThemeMode]::Dark)
+            $Story.Theme = [ChartForgeX.Themes.VisualTheme]::Graphite()
+            $Story.ThemeMode = [ChartForgeX.ThemeMode]::Dark
             [void] $Story.Add((New-ImageMetricCard -Label Ready -Value Yes -Theme Dark))
         } -FilePath (Join-Path -Path $TestDir -ChildPath 'story-authored-theme.svg') -PassThru
         $customGrid.ThemeMode.ToString() | Should -BeExactly 'Dark'
@@ -125,7 +130,7 @@ Describe 'New-ImageVisualStory' {
                 New-ImageVisualStory -StoryScript {
                     param($Story)
                     $global:ImagePlaygroundVisualStoryProviderInvoked = $true
-                    [void] $Story.Add([ChartForgeX.VisualBlocks.MetricCard]::Create().WithMetric('Ready', 'Yes'))
+                    [void] $Story.Add([ChartForgeX.VisualBlocks.MetricCard]::Create().Metric('Ready', 'Yes'))
                 } -FilePath 'Env:\ImagePlaygroundVisualStory.svg'
             } | Should -Throw
 
@@ -140,7 +145,7 @@ Describe 'New-ImageVisualStory' {
         {
             New-ImageVisualStory -StoryScript {
                 param($Story)
-                [void] $Story.Add('metric', [ChartForgeX.VisualBlocks.MetricCard]::Create().WithMetric('Ready', 'Yes'))
+                [void] $Story.Add('metric', [ChartForgeX.VisualBlocks.MetricCard]::Create().Metric('Ready', 'Yes'))
             } -MotionDefinition {
                 [ChartForgeX.Motion.VisualMotionTimeline]::Create().Fade('metric')
                 [ChartForgeX.Motion.VisualMotionTimeline]::Create().Rise('metric')
@@ -157,7 +162,7 @@ Describe 'New-ImageVisualStory' {
         {
             New-ImageVisualStory -StoryScript {
                 param($Story)
-                [void] $Story.Add('metric', [ChartForgeX.VisualBlocks.MetricCard]::Create().WithMetric('Ready', 'Yes'))
+                [void] $Story.Add('metric', [ChartForgeX.VisualBlocks.MetricCard]::Create().Metric('Ready', 'Yes'))
             } -MotionDefinition {
                 New-ImageVisualMotionCue -TargetId metric -Effect Fade
                 'misspelled helper output'
@@ -176,7 +181,7 @@ Describe 'New-ImageVisualStory' {
                 New-ImageVisualStory -StoryScript {
                     param($Story)
                     $global:ImagePlaygroundVisualStoryMotionOrderInvoked = $true
-                    [void] $Story.Add('metric', [ChartForgeX.VisualBlocks.MetricCard]::Create().WithMetric('Ready', 'Yes'))
+                    [void] $Story.Add('metric', [ChartForgeX.VisualBlocks.MetricCard]::Create().Metric('Ready', 'Yes'))
                 } -MotionDefinition {
                     'unsupported motion output'
                 } -FilePath $file
@@ -198,7 +203,7 @@ Describe 'New-ImageVisualStory' {
                 New-ImageVisualStory -StoryScript {
                     param($Story)
                     $global:ImagePlaygroundVisualStoryConflictInvoked = $true
-                    [void] $Story.Add('metric', [ChartForgeX.VisualBlocks.MetricCard]::Create().WithMetric('Ready', 'Yes'))
+                    [void] $Story.Add('metric', [ChartForgeX.VisualBlocks.MetricCard]::Create().Metric('Ready', 'Yes'))
                 } -Motion ([ChartForgeX.Motion.VisualMotionTimeline]::Create()) -MotionDefinition {
                     New-ImageVisualMotionCue -TargetId metric -Effect Fade
                 } -FilePath $file

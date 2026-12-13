@@ -11,7 +11,7 @@ Creates one activity timeline item.
 ## SYNTAX
 ### __AllParameterSets
 ```powershell
-New-ImageTimelineItem [-Kind] <ActivityTimelineItemKind> [-Title] <string> [-Timestamp <string>] [-Status <VisualStatus>] [-Badge <string>] [-Detail <string>] [-Symbol <string>] [-Completed] [-Muted] [-HiddenCount <int>] [<CommonParameters>]
+New-ImageTimelineItem [-Kind] <ActivityTimelineItemKind> [-Title] <string> [-Timestamp <string>] [-Status <ImageVisualStatus>] [-Badge <string>] [-Detail <string>] [-Symbol <string>] [-Completed] [-Muted] [-HiddenCount <int>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -127,7 +127,7 @@ Accept wildcard characters: False
 Event status.
 
 ```yaml
-Type: VisualStatus
+Type: ImageVisualStatus
 Parameter Sets: __AllParameterSets
 Aliases: None
 Possible values: None, Neutral, Positive, Warning, Negative, Info

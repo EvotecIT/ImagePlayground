@@ -78,7 +78,7 @@ public sealed class ImageConsumerContracts {
         var snapshot = image.ToRgbaImage();
         image.Fill(OfficeColor.White);
         var composition = ImageComposition.CreateTransparent(6, 6).DrawImage(snapshot, 1, 1, 4, 4);
-        using var composed = PlaygroundImage.FromRgbaImage(composition.ToImage());
+        using var composed = PlaygroundImage.FromRgbaImage(composition.ToRgbaImage());
         using var output = composed.ToStream(ImageType.Png);
         using var reloaded = PlaygroundImage.Load(output);
         Assert.Equal(6, reloaded.Width);

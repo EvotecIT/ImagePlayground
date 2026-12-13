@@ -30,7 +30,7 @@ public sealed class NewImageListBlockCmdlet : PSCmdlet {
 
     /// <summary>Optional semantic statuses matching the item count.</summary>
     [Parameter]
-    public VisualStatus[] Status { get; set; } = Array.Empty<VisualStatus>();
+    public ImageVisualStatus[] Status { get; set; } = Array.Empty<ImageVisualStatus>();
 
     /// <summary>Optional checked states matching the item count.</summary>
     [Parameter]
@@ -72,15 +72,15 @@ public sealed class NewImageListBlockCmdlet : PSCmdlet {
         ValidateOptionalCount(Status.Length, nameof(Status));
         ValidateOptionalCount(Checked.Length, nameof(Checked));
         var list = ChartList.Create()
-            .WithMarker(Marker)
-            .WithDenseMode(Dense.IsPresent)
-            .WithTheme(ChartThemeResolver.Resolve(Theme), ChartThemeResolver.ResolveMode(Theme));
-        if (!string.IsNullOrWhiteSpace(Title)) list.WithTitle(Title);
-        if (!string.IsNullOrWhiteSpace(Subtitle)) list.WithSubtitle(Subtitle);
+            .Marker(Marker)
+            .Dense(Dense.IsPresent)
+            .Theme(ChartThemeResolver.Resolve(Theme)).ThemeMode(ChartThemeResolver.ResolveMode(Theme));
+        if (!string.IsNullOrWhiteSpace(Title)) list.Title(Title);
+        if (!string.IsNullOrWhiteSpace(Subtitle)) list.Subtitle(Subtitle);
         for (var index = 0; index < Item.Length; index++) {
             var value = Value.Length == 0 ? null : Value[index];
             if (Checked.Length > 0) list.AddCheckItem(Item[index], Checked[index], value);
-            else if (Status.Length > 0) list.AddStatusItem(Item[index], Status[index], value);
+            else if (Status.Length > 0) list.AddStatusItem(Item[index], Status[index].ToChartTone(), value);
             else list.AddItem(Item[index], value);
         }
         VisualBlockSize.Apply(this, list, Width, Height);

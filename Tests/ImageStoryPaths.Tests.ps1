@@ -57,8 +57,9 @@ Describe 'Image story output paths' {
     }
 
     It 'resolves relative visual story paths through the current FileSystem provider location' {
-        $grid = [ChartForgeX.VisualBlocks.VisualGrid]::Create().WithTitle('Provider path')
-        [void] $grid.Add('metric', [ChartForgeX.VisualBlocks.MetricCard]::Create().WithMetric('Ready', 'Yes'))
+        $grid = [ChartForgeX.VisualBlocks.VisualGrid]::Create()
+        $grid.Title = 'Provider path'
+        [void] $grid.Add('metric', [ChartForgeX.VisualBlocks.MetricCard]::Create().Metric('Ready', 'Yes'))
 
         Push-Location -Path $TestDrive
         try {

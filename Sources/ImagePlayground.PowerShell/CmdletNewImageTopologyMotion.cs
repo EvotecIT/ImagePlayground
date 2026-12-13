@@ -62,11 +62,11 @@ public sealed class NewImageTopologyMotionCmdlet : PSCmdlet {
     /// <inheritdoc />
     protected override void ProcessRecord() {
         var motion = TopologyMotionOptions.RoutePulse(string.IsNullOrWhiteSpace(ScenarioId) ? null : ScenarioId, EdgeId);
-        motion.WithDuration(DurationSeconds)
-            .WithFrameRate(FramesPerSecond)
-            .WithFrameLimit(MaximumRasterFrames)
-            .WithMarker(MarkerRadius, string.IsNullOrWhiteSpace(MarkerColor) ? null : MarkerColor)
-            .WithEndpointPulses(!NoEndpointPulses.IsPresent);
+        motion.DurationSeconds(DurationSeconds)
+            .FramesPerSecond(FramesPerSecond)
+            .MaximumRasterFrames(MaximumRasterFrames)
+            .MarkerRadius(MarkerRadius).MarkerColor(string.IsNullOrWhiteSpace(MarkerColor) ? null : MarkerColor)
+            .PulseRouteEndpoints(!NoEndpointPulses.IsPresent);
         motion.Loop = !NoLoop.IsPresent;
         if (MyInvocation.BoundParameters.ContainsKey(nameof(Progress))) motion.AtProgress(Progress);
         WriteObject(motion);

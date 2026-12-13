@@ -68,7 +68,7 @@ public sealed class NewImageStoryPanelCmdlet : PSCmdlet {
 
     /// <summary>Light or dark appearance for a recorded-replay panel.</summary>
     [Parameter(ParameterSetName = ReplaySet)]
-    public VisualThemeMode ReplayThemeMode { get; set; } = VisualThemeMode.Dark;
+    public ImageThemeMode ReplayThemeMode { get; set; } = ImageThemeMode.Dark;
 
     /// <summary>Optional cursor and title-bar overrides for a recorded-replay panel.</summary>
     [Parameter(ParameterSetName = ReplaySet)]
@@ -136,7 +136,7 @@ public sealed class NewImageStoryPanelCmdlet : PSCmdlet {
             case SourceTimelineSet:
                 return new VisualStorySourceSurface(SourceTimeline!, string.IsNullOrWhiteSpace(Title) ? null : Title, SourceOptions);
             case ReplaySet:
-                return new VisualStoryReplaySurface(Replay!, AccessibleText, TerminalOptions, ReplayTheme, ReplayThemeMode, ReplayStyle);
+                return new VisualStoryReplaySurface(Replay!, AccessibleText, TerminalOptions, ReplayTheme, ReplayThemeMode.ToChartThemeMode(), ReplayStyle);
             case SourceTextSet:
                 return new VisualStorySourceSurface(
                     Tokenize(SourceText),

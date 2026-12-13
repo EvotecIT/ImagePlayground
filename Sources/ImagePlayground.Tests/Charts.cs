@@ -30,7 +30,7 @@ public partial class ImagePlayground {
             "overlay" => ChartForgeX.Themes.VisualTheme.TransparentOverlay(),
             _ => ChartForgeX.Themes.VisualTheme.Graphite()
         };
-        var mode = dark ? ChartForgeX.Themes.VisualThemeMode.Dark : ChartForgeX.Themes.VisualThemeMode.Light;
+        var mode = dark ? ChartForgeX.ThemeMode.Dark : ChartForgeX.ThemeMode.Light;
         var chart = global::ImagePlayground.Charts.Create(theme: theme);
 
         Assert.Equal(mode, chart.Options.ThemeMode);
@@ -52,9 +52,9 @@ public partial class ImagePlayground {
         if (File.Exists(file)) File.Delete(file);
 
         Chart.Create()
-            .WithSize(360, 220)
-            .WithTitle("Native ChartForgeX")
-            .WithGrid()
+            .Size(360, 220)
+            .Title("Native ChartForgeX")
+            .ShowGrid()
             .AddBar("A", ChartPoints.FromValues(1, 2, 3))
             .AddBar("B", ChartPoints.FromValues(3, 4, 5))
             .Save(file);
@@ -90,10 +90,10 @@ public partial class ImagePlayground {
         var chart = global::ImagePlayground.Charts.Build(new global::ImagePlayground.ChartDefinition[] { bar, line });
 
         Assert.Equal(new[] { ChartSeriesKind.Bar, ChartSeriesKind.Line }, chart.Series.Select(series => series.Kind));
-        Assert.Equal(new[] { "1", "2", "3" }, chart.Options.XAxisLabels.Select(label => label.Text));
+        Assert.Equal(new[] { "1", "2", "3" }, chart.Options.XAxis.Labels.Select(label => label.Text));
         Assert.Equal(new[] { "series-1", "series-2" }, chart.Series.Select(series => series.Id.Value));
         var retained = chart.Series[1];
-        retained.WithName("Errors");
+        retained.Name("Errors");
         Assert.Same(retained, chart.Series[1]);
         Assert.Equal("series-2", retained.Id.Value);
         Assert.Equal("Errors", retained.Name);
@@ -118,9 +118,9 @@ public partial class ImagePlayground {
         var chart = global::ImagePlayground.Charts.Create(theme: global::ImagePlayground.ChartTheme.Dark, background: background);
 
         Assert.Equal(background, chart.Options.Theme.Resolve(chart.Options.ThemeMode).Background);
-        Assert.Equal(original.Resolve(ChartForgeX.Themes.VisualThemeMode.Light).Background,
-            chart.Options.Theme.Resolve(ChartForgeX.Themes.VisualThemeMode.Light).Background);
-        Assert.NotEqual(background, original.Resolve(ChartForgeX.Themes.VisualThemeMode.Dark).Background);
+        Assert.Equal(original.Resolve(ChartForgeX.ThemeMode.Light).Background,
+            chart.Options.Theme.Resolve(ChartForgeX.ThemeMode.Light).Background);
+        Assert.NotEqual(background, original.Resolve(ChartForgeX.ThemeMode.Dark).Background);
     }
 
     [Fact]
@@ -141,7 +141,7 @@ public partial class ImagePlayground {
             new global::ImagePlayground.ChartBar("Failed", new[] { 3d, 6d })
         }, options: new global::ImagePlayground.ChartRenderOptions { BarLayout = global::ImagePlayground.ChartBarLayout.Stacked });
 
-        Assert.Equal(ChartBarMode.Stacked, chart.Options.BarMode);
+        Assert.Equal(ChartBarMode.Stacked, chart.Options.Bars.Mode);
     }
 
     [Fact]

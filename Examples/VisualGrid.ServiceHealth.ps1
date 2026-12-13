@@ -21,9 +21,9 @@ $blocks = @(
     }
 )
 # Author each block at its intended viewing size. Fixed exports retain these design pixels.
-[void] $blocks[1].WithSize(336, 176)
-[void] $blocks[2].WithSize(336, 204)
-[void] $blocks[3].WithSize(336, 220)
+$blocks[1].Options.Size = [ChartForgeX.Primitives.ChartSize]::new(336, 176)
+$blocks[2].Options.Size = [ChartForgeX.Primitives.ChartSize]::new(336, 204)
+$blocks[3].Options.Size = [ChartForgeX.Primitives.ChartSize]::new(336, 220)
 
 $wide = New-ImageVisualGrid -Title 'Service health' -Subtitle 'Last refresh 14:24 UTC' -Columns 2 -Gap 16 -Padding 24 -AdaptiveRowHeights -Theme $Theme -Content $blocks
 $compact = New-ImageVisualGrid -Title 'Service health' -Subtitle 'Last refresh 14:24 UTC' -Columns 1 -Gap 16 -Padding 16 -AdaptiveRowHeights -Theme $Theme -Content $blocks

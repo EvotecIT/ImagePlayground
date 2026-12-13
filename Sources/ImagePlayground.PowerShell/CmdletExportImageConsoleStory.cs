@@ -93,10 +93,10 @@ public sealed class ExportImageConsoleStoryCmdlet : PSCmdlet {
 
     private TerminalStoryAnimationOptions BuildAnimationOptions() {
         return TerminalStoryAnimationOptions.Create()
-            .WithFramesPerSecond(FramesPerSecond)
-            .WithEndHold(EndHoldSeconds)
-            .WithOutputScale(AnimationScale)
-            .WithMaximumFrames(MaximumFrames)
-            .WithLoop(!NoLoop.IsPresent);
+            .FramesPerSecond(FramesPerSecond)
+            .EndHoldSeconds(EndHoldSeconds)
+            .OutputScale(AnimationScale)
+            .MaximumFrames(MaximumFrames)
+            .Loop(!NoLoop.IsPresent);
     }
 }

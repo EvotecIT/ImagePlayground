@@ -20,9 +20,10 @@ Describe 'New-ImageConsoleStory' {
 
         $story = New-ImageConsoleStory -StoryScript {
             param($Console)
-            [void] $Console.WithTitle('pwsh - C:\OpenSource').WithWorkingDirectory('C:\OpenSource')
+            $Console.Title = 'pwsh - C:\OpenSource'
+            $Console.WorkingDirectory = 'C:\OpenSource'
             [void] $Console.Command('Get-ProjectStatus')
-            [void] $Console.Output('Ready', [ChartForgeX.Terminal.TerminalTextTone]::Success)
+            [void] $Console.Output('Ready', [ChartForgeX.Tone]::Success)
         } -FilePath $file -PassThru
 
         $story | Should -BeOfType 'ChartForgeX.Terminal.TerminalStory'
@@ -71,7 +72,9 @@ Describe 'New-ImageConsoleStory' {
             param($builder)
             $builder.Dark.Accent = [ChartForgeX.Primitives.ChartColor]::FromHex('#ABCDEF')
         })
-        $story = [ChartForgeX.Terminal.TerminalStory]::Create().WithTheme($customTheme).Command('Get-Date').Output('Ready')
+        $story = [ChartForgeX.Terminal.TerminalStory]::Create()
+        $story.Theme = $customTheme
+        [void] $story.Command('Get-Date').Output('Ready')
         $result = $story | Export-ImageConsoleStory -Path $file -PassThru
 
         $result | Should -BeOfType 'ChartForgeX.Terminal.TerminalStory'
@@ -130,9 +133,13 @@ Describe 'New-ImageConsoleStory' {
 
         $story = New-ImageConsoleStory -StoryScript {
             param($Console)
-            [void] $Console.WithWidth(480).WithTiming(0, 200, 0).WithFinalPrompt($false)
+            $Console.Width = 480
+            $Console.InitialDelaySeconds = 0
+            $Console.CharactersPerSecond = 200
+            $Console.LineDelaySeconds = 0
+            $Console.ShowFinalPrompt = $false
             [void] $Console.Command('dotnet run', 0.05)
-            [void] $Console.Output('Chart saved', [ChartForgeX.Terminal.TerminalTextTone]::Success)
+            [void] $Console.Output('Chart saved', [ChartForgeX.Tone]::Success)
         } -FilePath $file -FramesPerSecond 4 -EndHoldSeconds 0.1 -NoLoop -PassThru
         $story | Export-ImageConsoleStory -Path $apngFile -FramesPerSecond 4 -EndHoldSeconds 0.1
 

@@ -175,10 +175,10 @@ public sealed class NewImageTopologyNodeCmdlet : PSCmdlet {
             node.Badge = Badge;
         }
         if (!string.IsNullOrWhiteSpace(Color)) {
-            node.Color = Color;
+            node.Color = ChartForgeX.Primitives.ChartColor.Parse(Color);
         }
         if (!string.IsNullOrWhiteSpace(BackgroundColor)) {
-            node.BackgroundColor = BackgroundColor;
+            node.BackgroundColor = ChartForgeX.Primitives.ChartColor.Parse(BackgroundColor);
         }
         if (!string.IsNullOrWhiteSpace(Href)) {
             node.Href = Href;

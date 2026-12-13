@@ -64,14 +64,14 @@ internal static partial class Charts {
         }
 
         if (definition.SecondaryAxis) {
-            series.UseSecondaryValueAxis();
+            series.SecondaryAxis();
         }
         chart.AddSeries(series);
     }
 
     /// <summary>Index-based series are placed at x = 1..n; without labels the axis would show fractional ticks such as 0.5 and 1.5.</summary>
     private static void ApplyDefaultCategoryLabels(CfxChart chart, IList<ChartDefinition> definitions) {
-        if (chart.Options.XAxisLabels.Count > 0) {
+        if (chart.Options.XAxis.Labels.Count > 0) {
             return;
         }
 
@@ -94,7 +94,7 @@ internal static partial class Charts {
         }
 
         if (count > 0) {
-            chart.WithXLabels(Enumerable.Range(1, count).Select(index => index.ToString(CultureInfo.InvariantCulture)).ToArray());
+            chart.XLabels(Enumerable.Range(1, count).Select(index => index.ToString(CultureInfo.InvariantCulture)).ToArray());
         }
     }
 
@@ -105,11 +105,11 @@ internal static partial class Charts {
 
         var size = line.MarkerSize ?? 0f;
         if (size <= 0 || line.MarkerShape == ChartMarkerShape.None) {
-            series.ConfigureMarkers(markers => markers.Enabled = false);
+            series.Markers(markers => markers.Enabled = false);
             return;
         }
 
-        series.ConfigureMarkers(markers => {
+        series.Markers(markers => {
             markers.Enabled = true;
             markers.Shape = ResolveMarkerShape(line.MarkerShape);
             markers.Radius = size / 2d;

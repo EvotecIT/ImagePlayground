@@ -16,12 +16,12 @@ New-ImageConsoleStory [-StoryScript] <scriptblock> [-FilePath <string>] [-Frames
 
 ### Content
 ```powershell
-New-ImageConsoleStory -Content <scriptblock> [-Dialect <TerminalDialect>] [-CustomPrompt <string>] [-Title <string>] [-WorkingDirectory <string>] [-Theme <string>] [-Palette <VisualTheme>] [-ThemeMode <VisualThemeMode>] [-Style <TerminalStyleOptions>] [-WindowStyle <TerminalWindowStyle>] [-Width <int>] [-FontSize <double>] [-LineHeight <double>] [-InitialDelaySeconds <double>] [-TypingSpeed <double>] [-LineDelaySeconds <double>] [-Speed <TerminalStoryPlaybackSpeed>] [-TabHoldSeconds <double>] [-NoFinalPrompt] [-PngOutputScale <int>] [-FilePath <string>] [-FramesPerSecond <int>] [-EndHoldSeconds <double>] [-AnimationScale <int>] [-MaximumFrames <int>] [-NoLoop] [-Show] [-PassThru] [<CommonParameters>]
+New-ImageConsoleStory -Content <scriptblock> [-Dialect <TerminalDialect>] [-CustomPrompt <string>] [-Title <string>] [-WorkingDirectory <string>] [-Theme <string>] [-Palette <VisualTheme>] [-ThemeMode <ImageThemeMode>] [-Style <TerminalStyleOptions>] [-WindowStyle <TerminalWindowStyle>] [-Width <int>] [-FontSize <double>] [-LineHeight <double>] [-InitialDelaySeconds <double>] [-TypingSpeed <double>] [-LineDelaySeconds <double>] [-Speed <TerminalStoryPlaybackSpeed>] [-TabHoldSeconds <double>] [-NoFinalPrompt] [-PngOutputScale <int>] [-FilePath <string>] [-FramesPerSecond <int>] [-EndHoldSeconds <double>] [-AnimationScale <int>] [-MaximumFrames <int>] [-NoLoop] [-Show] [-PassThru] [<CommonParameters>]
 ```
 
 ### Step
 ```powershell
-New-ImageConsoleStory -Step <ImageConsoleStoryStep[]> [-Dialect <TerminalDialect>] [-CustomPrompt <string>] [-Title <string>] [-WorkingDirectory <string>] [-Theme <string>] [-Palette <VisualTheme>] [-ThemeMode <VisualThemeMode>] [-Style <TerminalStyleOptions>] [-WindowStyle <TerminalWindowStyle>] [-Width <int>] [-FontSize <double>] [-LineHeight <double>] [-InitialDelaySeconds <double>] [-TypingSpeed <double>] [-LineDelaySeconds <double>] [-Speed <TerminalStoryPlaybackSpeed>] [-TabHoldSeconds <double>] [-NoFinalPrompt] [-PngOutputScale <int>] [-FilePath <string>] [-FramesPerSecond <int>] [-EndHoldSeconds <double>] [-AnimationScale <int>] [-MaximumFrames <int>] [-NoLoop] [-Show] [-PassThru] [<CommonParameters>]
+New-ImageConsoleStory -Step <ImageConsoleStoryStep[]> [-Dialect <TerminalDialect>] [-CustomPrompt <string>] [-Title <string>] [-WorkingDirectory <string>] [-Theme <string>] [-Palette <VisualTheme>] [-ThemeMode <ImageThemeMode>] [-Style <TerminalStyleOptions>] [-WindowStyle <TerminalWindowStyle>] [-Width <int>] [-FontSize <double>] [-LineHeight <double>] [-InitialDelaySeconds <double>] [-TypingSpeed <double>] [-LineDelaySeconds <double>] [-Speed <TerminalStoryPlaybackSpeed>] [-TabHoldSeconds <double>] [-NoFinalPrompt] [-PngOutputScale <int>] [-FilePath <string>] [-FramesPerSecond <int>] [-EndHoldSeconds <double>] [-AnimationScale <int>] [-MaximumFrames <int>] [-NoLoop] [-Show] [-PassThru] [<CommonParameters>]
 ```
 
 ### Story
@@ -31,7 +31,7 @@ New-ImageConsoleStory -Story <TerminalStory> [-FilePath <string>] [-FramesPerSec
 
 ### Transcript
 ```powershell
-New-ImageConsoleStory -InputObject <string> -CommandText <string> [-Dialect <TerminalDialect>] [-CustomPrompt <string>] [-Title <string>] [-WorkingDirectory <string>] [-Theme <string>] [-Palette <VisualTheme>] [-ThemeMode <VisualThemeMode>] [-Style <TerminalStyleOptions>] [-WindowStyle <TerminalWindowStyle>] [-Width <int>] [-FontSize <double>] [-LineHeight <double>] [-InitialDelaySeconds <double>] [-TypingSpeed <double>] [-LineDelaySeconds <double>] [-Speed <TerminalStoryPlaybackSpeed>] [-TabHoldSeconds <double>] [-NoFinalPrompt] [-PngOutputScale <int>] [-FilePath <string>] [-FramesPerSecond <int>] [-EndHoldSeconds <double>] [-AnimationScale <int>] [-MaximumFrames <int>] [-NoLoop] [-Show] [-PassThru] [<CommonParameters>]
+New-ImageConsoleStory -InputObject <string> -CommandText <string> [-Dialect <TerminalDialect>] [-CustomPrompt <string>] [-Title <string>] [-WorkingDirectory <string>] [-Theme <string>] [-Palette <VisualTheme>] [-ThemeMode <ImageThemeMode>] [-Style <TerminalStyleOptions>] [-WindowStyle <TerminalWindowStyle>] [-Width <int>] [-FontSize <double>] [-LineHeight <double>] [-InitialDelaySeconds <double>] [-TypingSpeed <double>] [-LineDelaySeconds <double>] [-Speed <TerminalStoryPlaybackSpeed>] [-TabHoldSeconds <double>] [-NoFinalPrompt] [-PngOutputScale <int>] [-FilePath <string>] [-FramesPerSecond <int>] [-EndHoldSeconds <double>] [-AnimationScale <int>] [-MaximumFrames <int>] [-NoLoop] [-Show] [-PassThru] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -547,7 +547,7 @@ Accept wildcard characters: False
 Explicit light or dark appearance. When omitted, Theme selects the appearance.
 
 ```yaml
-Type: VisualThemeMode
+Type: ImageThemeMode
 Parameter Sets: Content, Step, Transcript
 Aliases: None
 Possible values: Light, Dark

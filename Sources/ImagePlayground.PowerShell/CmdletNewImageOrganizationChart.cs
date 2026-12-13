@@ -125,8 +125,8 @@ public sealed class NewImageOrganizationChartCmdlet : PSCmdlet {
         chart.Subtitle = string.IsNullOrWhiteSpace(Subtitle) ? null : Subtitle;
         chart.Viewport.Width = Width;
         chart.Viewport.Height = Height;
-        chart.WithTheme(VisualTheme.Graphite(), Theme.Equals("Dark", StringComparison.OrdinalIgnoreCase)
-            ? VisualThemeMode.Dark : VisualThemeMode.Light);
+        chart.Theme(VisualTheme.Graphite()).ThemeMode(Theme.Equals("Dark", StringComparison.OrdinalIgnoreCase)
+            ? ChartForgeX.ThemeMode.Dark : ChartForgeX.ThemeMode.Light);
         if (Transparent.IsPresent) {
             chart.Theme = chart.Theme.Configure(builder => {
                 var colors = builder.Colors(chart.ThemeMode);

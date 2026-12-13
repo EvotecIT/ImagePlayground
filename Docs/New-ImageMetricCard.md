@@ -11,7 +11,7 @@ Creates a dashboard metric card.
 ## SYNTAX
 ### __AllParameterSets
 ```powershell
-New-ImageMetricCard [-Label] <string> [-Value] <Object> [-Format <string>] [-Unit <string>] [-Caption <string>] [-Trend <string>] [-Status <VisualStatus>] [-Icon <VisualIcon>] [-MiniValues <double[]>] [-MiniChart <string>] [-MiniColor <ChartColor>] [-Width <int>] [-Height <int>] [-Theme <ChartTheme>] [-NoCard] [-Transparent] [<CommonParameters>]
+New-ImageMetricCard [-Label] <string> [-Value] <Object> [-Format <string>] [-Unit <string>] [-Caption <string>] [-Trend <string>] [-Status <ImageVisualStatus>] [-Icon <ImageMetricCardIcon>] [-MiniValues <double[]>] [-MiniChart <string>] [-MiniColor <ChartColor>] [-Width <int>] [-Height <int>] [-Theme <ChartTheme>] [-NoCard] [-Transparent] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -79,7 +79,7 @@ Accept wildcard characters: False
 Built-in metric icon.
 
 ```yaml
-Type: VisualIcon
+Type: ImageMetricCardIcon
 Parameter Sets: __AllParameterSets
 Aliases: None
 Possible values: None, ForkKnife, Flame, Lightning, Droplet, Runner, Bicycle, Person
@@ -175,7 +175,7 @@ Accept wildcard characters: False
 Semantic metric status.
 
 ```yaml
-Type: VisualStatus
+Type: ImageVisualStatus
 Parameter Sets: __AllParameterSets
 Aliases: None
 Possible values: None, Neutral, Positive, Warning, Negative, Info

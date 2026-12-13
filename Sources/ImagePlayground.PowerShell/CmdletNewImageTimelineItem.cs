@@ -26,7 +26,7 @@ public sealed class NewImageTimelineItemCmdlet : PSCmdlet {
 
     /// <summary>Event status.</summary>
     [Parameter]
-    public VisualStatus Status { get; set; } = VisualStatus.Neutral;
+    public ImageVisualStatus Status { get; set; } = ImageVisualStatus.Neutral;
 
     /// <summary>Optional compact event badge.</summary>
     [Parameter]
@@ -67,7 +67,7 @@ public sealed class NewImageTimelineItemCmdlet : PSCmdlet {
                 item = ActivityTimelineItem.Hidden(HiddenCount, Title);
                 break;
             default:
-                item = ActivityTimelineItem.Event(Title, string.IsNullOrWhiteSpace(Timestamp) ? null : Timestamp, Status, string.IsNullOrWhiteSpace(Badge) ? null : Badge, string.IsNullOrWhiteSpace(Detail) ? null : Detail, string.IsNullOrWhiteSpace(Symbol) ? null : Symbol);
+                item = ActivityTimelineItem.Event(Title, string.IsNullOrWhiteSpace(Timestamp) ? null : Timestamp, Status.ToChartTone(), string.IsNullOrWhiteSpace(Badge) ? null : Badge, string.IsNullOrWhiteSpace(Detail) ? null : Detail, string.IsNullOrWhiteSpace(Symbol) ? null : Symbol);
                 break;
         }
         WriteObject(item);

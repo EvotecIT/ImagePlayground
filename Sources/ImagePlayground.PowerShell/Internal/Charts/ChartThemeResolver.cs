@@ -12,8 +12,8 @@ internal static class ChartThemeResolver {
     };
 
     /// <summary>Resolves the authored mode without inferring it from the palette.</summary>
-    public static VisualThemeMode ResolveMode(ChartTheme theme) => theme switch {
-        ChartTheme.Dark or ChartTheme.Aurora or ChartTheme.Terminal or ChartTheme.TransparentOverlayDark => VisualThemeMode.Dark,
-        _ => VisualThemeMode.Light
+    public static ChartForgeX.ThemeMode ResolveMode(ChartTheme theme) => theme switch {
+        ChartTheme.Dark or ChartTheme.Aurora or ChartTheme.Terminal or ChartTheme.TransparentOverlayDark => ChartForgeX.ThemeMode.Dark,
+        _ => ChartForgeX.ThemeMode.Light
     };
 }

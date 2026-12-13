@@ -230,7 +230,7 @@ Describe 'Generic visual stories' {
             param($builder)
             $builder.Light.Accent = [ChartForgeX.Primitives.ChartColor]::FromHex('#9F1239')
         })
-        [void] $story.WithTheme($custom)
+        $story.Theme = $custom
         $exported = $story | New-ImageStory -FilePath (Join-Path -Path $TestDir -ChildPath 'story-custom-theme.svg') -PassThru
         [object]::ReferenceEquals($story, $exported) | Should -BeTrue
         $exported.Theme.Resolve($exported.ThemeMode).Accent.ToCss() | Should -BeExactly '#9F1239'

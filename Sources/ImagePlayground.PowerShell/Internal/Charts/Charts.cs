@@ -32,9 +32,9 @@ internal static partial class Charts {
         ChartColor? background = null,
         ChartRenderOptions? options = null) {
         var chart = CfxChart.Create()
-            .WithSize(width, height)
-            .WithTheme(ChartThemeResolver.Resolve(theme), ChartThemeResolver.ResolveMode(theme))
-            .WithGrid(showGrid);
+            .Size(width, height)
+            .Theme(ChartThemeResolver.Resolve(theme)).ThemeMode(ChartThemeResolver.ResolveMode(theme))
+            .ShowGrid(showGrid);
 
         ApplySettings(chart, xTitle, yTitle, background, options);
         return chart;
@@ -80,15 +80,15 @@ internal static partial class Charts {
         } else if (type == typeof(ChartRadar)) {
             AddRadarDefinitions(chart, list.Cast<ChartRadar>());
         } else if (type == typeof(ChartPie)) {
-            chart.WithXLabels(list.Select(d => d.Name).ToArray());
+            chart.XLabels(list.Select(d => d.Name).ToArray());
             chart.AddPie("Values", list.Cast<ChartPie>().Select((pie, index) => new ChartPoint(index + 1, pie.Value)));
             ApplyPointColors(chart, list.Cast<ChartPie>().Select(pie => pie.Color).ToArray());
         } else if (type == typeof(ChartDonut)) {
-            chart.WithXLabels(list.Select(d => d.Name).ToArray());
+            chart.XLabels(list.Select(d => d.Name).ToArray());
             chart.AddDonut("Values", list.Cast<ChartDonut>().Select((donut, index) => new ChartPoint(index + 1, donut.Value)));
             ApplyPointColors(chart, list.Cast<ChartDonut>().Select(donut => donut.Color).ToArray());
         } else if (type == typeof(ChartRadial)) {
-            chart.WithXLabels(list.Select(d => d.Name).ToArray());
+            chart.XLabels(list.Select(d => d.Name).ToArray());
             chart.AddProgressRing("Values", list.Cast<ChartRadial>().Select((radial, index) => new ChartPoint(index + 1, RequirePercent(radial.Value, radial.Name))));
             ApplyPointColors(chart, list.Cast<ChartRadial>().Select(radial => radial.Color).ToArray());
         } else if (type == typeof(ChartSlope)) {
@@ -106,7 +106,7 @@ internal static partial class Charts {
             ApplyLabels(chart, waterfall.Labels);
             chart.AddWaterfall(waterfall.Name, BuildIndexedPoints(waterfall.Value), waterfall.Color);
         } else if (type == typeof(ChartFunnel)) {
-            chart.WithXLabels(list.Select(d => d.Name).ToArray());
+            chart.XLabels(list.Select(d => d.Name).ToArray());
             chart.AddFunnel("Values", list.Cast<ChartFunnel>().Select((funnel, index) => new ChartPoint(index + 1, funnel.Value)));
             ApplyPointColors(chart, list.Cast<ChartFunnel>().Select(funnel => funnel.Color).ToArray());
         } else if (type == typeof(ChartTreemap)) {
@@ -168,20 +168,20 @@ internal static partial class Charts {
     public static void ApplySettings(CfxChart chart, string? xTitle = null, string? yTitle = null, ChartColor? background = null, ChartRenderOptions? options = null, bool? showGrid = null, ChartTheme? theme = null) {
         if (chart is null) throw new ArgumentNullException(nameof(chart));
 
-        if (theme.HasValue) chart.WithTheme(ChartThemeResolver.Resolve(theme.Value), ChartThemeResolver.ResolveMode(theme.Value));
-        if (showGrid.HasValue) chart.WithGrid(showGrid.Value);
+        if (theme.HasValue) chart.Theme(ChartThemeResolver.Resolve(theme.Value)).ThemeMode(ChartThemeResolver.ResolveMode(theme.Value));
+        if (showGrid.HasValue) chart.ShowGrid(showGrid.Value);
 
         if (background.HasValue) {
             ApplyBackground(chart, background.Value);
-            chart.WithTransparentBackground(false);
+            chart.TransparentBackground(false);
         }
 
         if (!string.IsNullOrEmpty(xTitle)) {
-            chart.WithXAxis(xTitle!);
+            chart.XAxis(x => x.Title(xTitle!));
         }
 
         if (!string.IsNullOrEmpty(yTitle)) {
-            chart.WithYAxis(yTitle!);
+            chart.YAxis(y => y.Title(yTitle!));
         }
 
         ApplyRenderOptions(chart, options);
@@ -207,43 +207,43 @@ internal static partial class Charts {
         }
 
         if (options.Palette != null && options.Palette.Count > 0) {
-            chart.WithPalette(options.Palette.ToArray());
+            chart.Palette(options.Palette.ToArray());
         }
-        if (options.ShowLegend.HasValue) chart.WithLegend(options.ShowLegend.Value);
-        if (options.ShowPointLegend.HasValue) chart.WithPointLegend(options.ShowPointLegend.Value);
-        if (options.LegendPosition.HasValue) chart.WithLegendPosition(ResolveLegendPosition(options.LegendPosition.Value));
-        if (options.ShowHeader.HasValue) chart.WithHeader(options.ShowHeader.Value);
-        if (options.ShowCard.HasValue) chart.WithCard(options.ShowCard.Value);
-        if (options.ShowPlotBackground.HasValue) chart.WithPlotBackground(options.ShowPlotBackground.Value);
-        if (options.TransparentBackground.HasValue) chart.WithTransparentBackground(options.TransparentBackground.Value);
-        if (options.ShowAxes.HasValue) chart.WithAxes(options.ShowAxes.Value);
-        if (options.ShowXAxis.HasValue) chart.WithXAxisVisible(options.ShowXAxis.Value);
-        if (options.ShowYAxis.HasValue) chart.WithYAxisVisible(options.ShowYAxis.Value);
-        if (options.ShowAxisLines.HasValue) chart.WithAxisLines(options.ShowAxisLines.Value);
-        if (options.ShowGrid.HasValue) chart.WithGrid(options.ShowGrid.Value);
-        if (options.ShowDataLabels.HasValue) chart.WithDataLabels(options.ShowDataLabels.Value);
-        if (options.BarLayout.HasValue) chart.WithBarMode(options.BarLayout.Value == ChartBarLayout.Stacked ? ChartBarMode.Stacked : ChartBarMode.Grouped);
-        if (options.TickCount.HasValue) chart.WithTickCount(options.TickCount.Value);
-        if (options.XAxisMinimum.HasValue && options.XAxisMaximum.HasValue) chart.WithXAxisBounds(options.XAxisMinimum.Value, options.XAxisMaximum.Value);
-        if (options.YAxisMinimum.HasValue && options.YAxisMaximum.HasValue) chart.WithYAxisBounds(options.YAxisMinimum.Value, options.YAxisMaximum.Value);
-        if (options.HeatmapScale.HasValue) chart.WithHeatmapScale(ResolveHeatmapScale(options.HeatmapScale.Value));
-        if (options.ShowHeatmapScale.HasValue) chart.ConfigureHeatmapColorDimension(dimension => dimension.ShowLegend = options.ShowHeatmapScale.Value);
-        if (options.ShowHeatmapColumnLabels.HasValue) chart.WithHeatmapColumnLabels(options.ShowHeatmapColumnLabels.Value);
-        if (options.ShowDonutCenterLabel.HasValue) chart.WithDonutCenterLabel(options.ShowDonutCenterLabel.Value);
-        if (options.DonutInnerRadiusRatio.HasValue) chart.WithDonutInnerRadiusRatio(options.DonutInnerRadiusRatio.Value);
-        if (!string.IsNullOrWhiteSpace(options.DonutCenterValue) || !string.IsNullOrWhiteSpace(options.DonutCenterLabel)) chart.WithDonutCenterText(options.DonutCenterValue, options.DonutCenterLabel);
-        if (options.PieLabelContent.HasValue) chart.WithPieSliceLabelContent(ResolvePieLabelContent(options.PieLabelContent.Value));
-        if (options.ShowRadialBarCenterLabel.HasValue) chart.WithProgressRingCenterLabel(options.ShowRadialBarCenterLabel.Value);
-        if (options.ShowCircleStatusLabel.HasValue) chart.WithCircleStatusLabel(options.ShowCircleStatusLabel.Value);
-        if (options.ProgressMaximum.HasValue) chart.WithProgressMaximum(options.ProgressMaximum.Value);
-        if (options.ShowProgressValues.HasValue) chart.WithProgressValues(options.ShowProgressValues.Value);
-        if (options.ShowProgressHandles.HasValue) chart.WithProgressHandles(options.ShowProgressHandles.Value);
-        if (options.ProgressBarThicknessRatio.HasValue) chart.WithProgressBarThickness(options.ProgressBarThicknessRatio.Value);
-        if (options.PictorialSymbol.HasValue) chart.WithPictorialShape(ResolvePictorialShape(options.PictorialSymbol.Value));
-        if (options.PictorialColumns.HasValue) chart.WithPictorialColumns(options.PictorialColumns.Value);
-        if (options.PictorialMaximum.HasValue) chart.WithPictorialMaximum(options.PictorialMaximum.Value);
-        if (options.ShowPictorialValues.HasValue) chart.WithPictorialValues(options.ShowPictorialValues.Value);
-        if (options.WordCloudMaximumTerms.HasValue) chart.WithWordCloudMaximumTerms(options.WordCloudMaximumTerms.Value);
+        if (options.ShowLegend.HasValue) chart.Legend(options.ShowLegend.Value);
+        if (options.ShowPointLegend.HasValue) chart.Legend(l => l.ShowPoints(options.ShowPointLegend.Value));
+        if (options.LegendPosition.HasValue) chart.Legend(l => l.Position(ResolveLegendPosition(options.LegendPosition.Value)));
+        if (options.ShowHeader.HasValue) chart.ShowHeader(options.ShowHeader.Value);
+        if (options.ShowCard.HasValue) chart.ShowCard(options.ShowCard.Value);
+        if (options.ShowPlotBackground.HasValue) chart.ShowPlotBackground(options.ShowPlotBackground.Value);
+        if (options.TransparentBackground.HasValue) chart.TransparentBackground(options.TransparentBackground.Value);
+        if (options.ShowAxes.HasValue) chart.Axes(options.ShowAxes.Value);
+        if (options.ShowXAxis.HasValue) chart.XAxis(x => x.Visible(options.ShowXAxis.Value));
+        if (options.ShowYAxis.HasValue) chart.YAxis(y => y.Visible(options.ShowYAxis.Value));
+        if (options.ShowAxisLines.HasValue) chart.ShowAxisLines(options.ShowAxisLines.Value);
+        if (options.ShowGrid.HasValue) chart.ShowGrid(options.ShowGrid.Value);
+        if (options.ShowDataLabels.HasValue) chart.DataLabels(options.ShowDataLabels.Value);
+        if (options.BarLayout.HasValue) chart.Bars(b => b.Mode(options.BarLayout.Value == ChartBarLayout.Stacked ? ChartBarMode.Stacked : ChartBarMode.Grouped));
+        if (options.TickCount.HasValue) chart.TickCount(options.TickCount.Value);
+        if (options.XAxisMinimum.HasValue && options.XAxisMaximum.HasValue) chart.XAxis(x => x.Bounds(options.XAxisMinimum.Value, options.XAxisMaximum.Value));
+        if (options.YAxisMinimum.HasValue && options.YAxisMaximum.HasValue) chart.YAxis(y => y.Bounds(options.YAxisMinimum.Value, options.YAxisMaximum.Value));
+        if (options.HeatmapScale.HasValue) chart.Heatmap(heatmap => heatmap.Scale(ResolveHeatmapScale(options.HeatmapScale.Value)));
+        if (options.ShowHeatmapScale.HasValue) chart.Heatmap(heatmap => heatmap.ColorDimension(dimension => dimension.ShowLegend = options.ShowHeatmapScale.Value));
+        if (options.ShowHeatmapColumnLabels.HasValue) chart.Heatmap(h => h.ShowColumnLabels(options.ShowHeatmapColumnLabels.Value));
+        if (options.ShowDonutCenterLabel.HasValue) chart.Pie(p => p.ShowCenterLabel(options.ShowDonutCenterLabel.Value));
+        if (options.DonutInnerRadiusRatio.HasValue) chart.Pie(p => p.InnerRadiusRatio(options.DonutInnerRadiusRatio.Value));
+        if (!string.IsNullOrWhiteSpace(options.DonutCenterValue) || !string.IsNullOrWhiteSpace(options.DonutCenterLabel)) chart.Pie(p => p.CenterValue(options.DonutCenterValue).CenterLabel(options.DonutCenterLabel));
+        if (options.PieLabelContent.HasValue) chart.Pie(pie => pie.SliceLabelContent(ResolvePieLabelContent(options.PieLabelContent.Value)));
+        if (options.ShowRadialBarCenterLabel.HasValue) chart.Progress(p => p.ShowRingCenterLabel(options.ShowRadialBarCenterLabel.Value));
+        if (options.ShowCircleStatusLabel.HasValue) chart.Circle(c => c.ShowStatusLabel(options.ShowCircleStatusLabel.Value));
+        if (options.ProgressMaximum.HasValue) chart.Progress(progress => progress.Max(options.ProgressMaximum.Value));
+        if (options.ShowProgressValues.HasValue) chart.Progress(p => p.ShowValues(options.ShowProgressValues.Value));
+        if (options.ShowProgressHandles.HasValue) chart.Progress(p => p.ShowHandles(options.ShowProgressHandles.Value));
+        if (options.ProgressBarThicknessRatio.HasValue) chart.Progress(p => p.BarThicknessRatio(options.ProgressBarThicknessRatio.Value));
+        if (options.PictorialSymbol.HasValue) chart.Pictorial(pictorial => pictorial.Shape(ResolvePictorialShape(options.PictorialSymbol.Value)).SvgPathData(null));
+        if (options.PictorialColumns.HasValue) chart.Pictorial(pictorial => pictorial.Columns(options.PictorialColumns.Value));
+        if (options.PictorialMaximum.HasValue) chart.Pictorial(pictorial => pictorial.Max(options.PictorialMaximum.Value));
+        if (options.ShowPictorialValues.HasValue) chart.Pictorial(p => p.ShowValues(options.ShowPictorialValues.Value));
+        if (options.WordCloudMaximumTerms.HasValue) chart.WordCloud(w => w.MaxTerms(options.WordCloudMaximumTerms.Value));
     }
 
     private static ChartForgeX.Core.ChartLegendPosition ResolveLegendPosition(ImagePlayground.ChartLegendPosition position) {
@@ -458,7 +458,7 @@ internal static partial class Charts {
         for (var i = 0; i < colors.Length; i++) {
             var color = colors[i];
             if (color.HasValue) {
-                chart.Series[0].WithPointColor(i, color.Value);
+                chart.Series[0].PointColor(i, color.Value);
             }
         }
     }
@@ -468,7 +468,7 @@ internal static partial class Charts {
             return;
         }
 
-        chart.WithXLabels(labels.ToArray());
+        chart.XLabels(labels.ToArray());
     }
 
     internal static bool HasExclusiveSeries(CfxChart chart) {
@@ -531,7 +531,7 @@ internal static partial class Charts {
     }
 
     private static void ApplyBackground(CfxChart chart, ChartColor color) {
-        chart.ConfigureTheme(builder => {
+        chart.Theme(builder => {
             var colors = builder.Colors(chart.Options.ThemeMode);
             colors.Background = color;
             colors.ElevatedSurface = color;

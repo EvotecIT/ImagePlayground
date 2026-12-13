@@ -18,6 +18,6 @@ internal static class ConsoleStoryPaletteResolver {
         }
     }
 
-    internal static VisualThemeMode ResolveMode(string name) => string.Equals(name, "Light", StringComparison.OrdinalIgnoreCase)
-        ? VisualThemeMode.Light : VisualThemeMode.Dark;
+    internal static ImageThemeMode ResolveMode(string name) => string.Equals(name, "Light", StringComparison.OrdinalIgnoreCase)
+        ? ImageThemeMode.Light : ImageThemeMode.Dark;
 }

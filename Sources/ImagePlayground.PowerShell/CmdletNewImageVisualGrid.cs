@@ -129,15 +129,15 @@ public sealed class NewImageVisualGridCmdlet : PSCmdlet {
             ThrowTerminatingError(new ErrorRecord(exception, "NewImageVisualGridMissingContent", ErrorCategory.InvalidArgument, null));
         }
         var grid = VisualGrid.Create()
-            .WithColumns(Columns)
-            .WithGap(Gap)
-            .WithPadding(Padding)
-            .WithPanelFit(PanelFit)
-            .WithAdaptiveRowHeights(AdaptiveRowHeights.IsPresent)
-            .WithFrame(Frame.IsPresent)
-            .WithTheme(ChartThemeResolver.Resolve(Theme), ChartThemeResolver.ResolveMode(Theme));
-        if (!string.IsNullOrWhiteSpace(Title)) grid.WithTitle(Title);
-        if (!string.IsNullOrWhiteSpace(Subtitle)) grid.WithSubtitle(Subtitle);
+            .Columns(Columns)
+            .Gap(Gap)
+            .Padding(Padding)
+            .PanelFit(PanelFit)
+            .AdaptiveRowHeights(AdaptiveRowHeights.IsPresent)
+            .FrameVisible(Frame.IsPresent)
+            .Theme(ChartThemeResolver.Resolve(Theme)).ThemeMode(ChartThemeResolver.ResolveMode(Theme));
+        if (!string.IsNullOrWhiteSpace(Title)) grid.Title(Title);
+        if (!string.IsNullOrWhiteSpace(Subtitle)) grid.Subtitle(Subtitle);
         var hasPanelWidth = MyInvocation.BoundParameters.ContainsKey(nameof(PanelWidth));
         var hasPanelHeight = MyInvocation.BoundParameters.ContainsKey(nameof(PanelHeight));
         if (hasPanelHeight && !hasPanelWidth) {
@@ -145,10 +145,10 @@ public sealed class NewImageVisualGridCmdlet : PSCmdlet {
             ThrowTerminatingError(new ErrorRecord(exception, "NewImageVisualGridIncompletePanelSize", ErrorCategory.InvalidArgument, null));
         }
         if (hasPanelWidth && hasPanelHeight) {
-            grid.WithPanelSize(PanelWidth, PanelHeight);
+            grid.PanelSize(PanelWidth, PanelHeight);
         } else if (hasPanelWidth) {
             foreach (var item in _content) ResizeToPanelWidth(item, PanelWidth, Gap);
-            grid.WithAdaptiveRowHeights(true);
+            grid.AdaptiveRowHeights();
         }
         foreach (var item in _content) AddToGrid(grid, item);
         var presentation = Motion == null ? null : VisualMotionPresentation.Create(grid, Motion);
@@ -215,7 +215,7 @@ public sealed class NewImageVisualGridCmdlet : PSCmdlet {
         var chart = item as Chart ?? (item as VisualGridItem)?.Chart;
         if (chart != null) {
             var size = chart.Options.Size;
-            chart.WithSize(width, ScaledHeight(size.Width, size.Height, width));
+            chart.Size(width, ScaledHeight(size.Width, size.Height, width));
             return;
         }
         var block = item as IVisualBlock ?? (item as VisualGridItem)?.Block;
