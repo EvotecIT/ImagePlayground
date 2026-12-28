@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFrameworks>net472;net8.0;net10.0</TargetFrameworks>
+        <TargetFrameworks>net472;net10.0</TargetFrameworks>
         <IsPackable>false</IsPackable>
         <LangVersion>latest</LangVersion>
         <Nullable>enable</Nullable>
@@ -25,14 +25,14 @@
         <ProjectReference Include="..\ImagePlayground.PowerShell\ImagePlayground.PowerShell.csproj" />
     </ItemGroup>
 
-    <ItemGroup Condition=" '$(TargetFramework)' == 'net8.0' ">
+    <ItemGroup Condition=" '$(TargetFramework)' == 'net10.0' ">
         <!-- Host public cmdlets inside the coverage test process; the product retains PowerShellStandard.Library. -->
-        <PackageReference Include="Microsoft.PowerShell.SDK" Version="7.4.22" PrivateAssets="all" />
+        <PackageReference Include="Microsoft.PowerShell.SDK" Version="7.6.11" PrivateAssets="all" />
         <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.1" PrivateAssets="all" />
         <PackageReference Include="System.Security.Cryptography.Xml" Version="11.0.1" PrivateAssets="all" />
     </ItemGroup>
 
-    <ItemGroup Condition=" '$(TargetFramework)' != 'net8.0' ">
+    <ItemGroup Condition=" '$(TargetFramework)' != 'net10.0' ">
         <Compile Remove="PowerShellPathContracts.cs" />
         <Compile Remove="TableColumnSelectorTests.cs" />
     </ItemGroup>

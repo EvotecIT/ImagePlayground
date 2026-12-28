@@ -9,7 +9,7 @@ $AssemblyFolders = @(Get-ChildItem -Path $PSScriptRoot\Lib -Directory -ErrorActi
 # to speed up development locally you can opt into source binaries instead of packaged Lib assets
 $Development = $env:IMAGEPLAYGROUND_DEVELOPMENT -eq '1'
 $DevelopmentPath = "$PSScriptRoot\Sources\ImagePlayground.PowerShell\bin\Debug"
-$DevelopmentFolderCore = "net8.0"
+$DevelopmentFolderCore = "net10.0"
 $DevelopmentFolderDefault = "net472"
 $BinaryModules = @(
     "ImagePlayground.PowerShell.dll"

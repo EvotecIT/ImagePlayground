@@ -93,7 +93,7 @@ The [generated PowerShell reference](Docs/Readme.md) contains every cmdlet, para
 
 ### PowerShell
 
-ImagePlayground supports Windows PowerShell 5.1 and PowerShell 7+.
+ImagePlayground supports Windows PowerShell 5.1 and PowerShell 7.6+.
 
 ```powershell
 Install-Module -Name ImagePlayground -Scope CurrentUser
@@ -744,7 +744,7 @@ Get-Command -Module ImagePlayground |
 
 ## .NET API
 
-The core package targets .NET Standard 2.0, .NET Framework 4.7.2, .NET 8, and .NET 10.
+The core package targets .NET Standard 2.0, .NET Framework 4.7.2, and .NET 10.
 
 ```csharp
 using ImagePlayground;
@@ -816,8 +816,8 @@ Generated command Markdown and external help come from the C# XML documentation 
 
 ## Compatibility and current boundaries
 
-- PowerShell: Windows PowerShell 5.1 and PowerShell 7+
-- Core library: .NET Standard 2.0, .NET Framework 4.7.2, .NET 8, and .NET 10
+- PowerShell: Windows PowerShell 5.1 and PowerShell 7.6+
+- Core library: .NET Standard 2.0, .NET Framework 4.7.2, and .NET 10
 - Raster processing, metadata, and comparison engine: OfficeIMO.Core
 - Chart and topology engine: ChartForgeX; canvas and composition engine: ChartForgeX.Visuals; story and animation engine: ChartForgeX.Stories
 - QR-code and barcode engine: CodeGlyphX
@@ -872,7 +872,7 @@ For a local source-module session:
 dotnet build `
     .\Sources\ImagePlayground.PowerShell\ImagePlayground.PowerShell.csproj `
     --configuration Debug `
-    --framework net8.0
+    --framework net10.0
 
 $env:IMAGEPLAYGROUND_DEVELOPMENT = '1'
 Import-Module .\ImagePlayground.psd1 -Force

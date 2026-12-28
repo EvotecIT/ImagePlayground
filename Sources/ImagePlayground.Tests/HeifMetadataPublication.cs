@@ -74,7 +74,7 @@ public partial class ImagePlayground {
         Assert.Equal("Preserved EXIF", Assert.Single(PlaygroundImage.GetExifValues(output), value => value.Tag.Equals(OfficeExifTag.Software)).Value);
     }
 
-#if NET8_0
+#if NET10_0_OR_GREATER
     [Theory]
     [InlineData(ImageMetadataType.Exif)]
     [InlineData(ImageMetadataType.Xmp)]

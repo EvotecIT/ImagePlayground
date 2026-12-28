@@ -2,7 +2,7 @@
 
     <PropertyGroup>
         <VersionPrefix>3.2.0</VersionPrefix>
-        <TargetFrameworks>netstandard2.0;net472;net8.0</TargetFrameworks>
+        <TargetFrameworks>netstandard2.0;net472;net10.0</TargetFrameworks>
         <AssemblyName>ImagePlayground.PowerShell</AssemblyName>
         <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
         <Copyright>(c) 2011 - 2022 Przemyslaw Klys @ Evotec. All rights reserved.</Copyright>

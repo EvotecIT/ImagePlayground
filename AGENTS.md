@@ -22,7 +22,7 @@ stories. Charts come from ChartForgeX, codes from CodeGlyphX.
 
 ```powershell
 dotnet build Sources/ImagePlayground.sln -c Release
-dotnet test Sources/ImagePlayground.Tests/ImagePlayground.Tests.csproj -c Release --framework net8.0
+dotnet test Sources/ImagePlayground.Tests/ImagePlayground.Tests.csproj -c Release --framework net10.0
 dotnet test Sources/ImagePlayground.Syntax.TreeSitter.Tests/ImagePlayground.Syntax.TreeSitter.Tests.csproj -c Release
 dotnet build Sources/ImagePlayground.PowerShell/ImagePlayground.PowerShell.csproj   # Debug, for Pester
 ./ImagePlayground.Tests.ps1                                       # Pester suite
@@ -30,10 +30,10 @@ dotnet build Sources/ImagePlayground.PowerShell/ImagePlayground.PowerShell.cspro
 ./Build/Build-Project.ps1                                         # NuGet packages (Build/project.build.json)
 ```
 
-Targets: library `netstandard2.0`, `net472`, `net8.0`, `net10.0`; PowerShell
-project `netstandard2.0`, `net472`, `net8.0` (the module ships `net8.0` and
-`net472`); tests `net472`, `net8.0`, `net10.0`
-(CI runs `net8.0`).
+Targets: library `netstandard2.0`, `net472` and `net10.0`; PowerShell
+project the same (the module ships `net10.0` and
+`net472`); tests `net472` and `net10.0`
+(CI runs `net10.0`).
 Warnings are errors (`Directory.Build.props`).
 
 `-RunMode Publish` and `Build-Project.ps1 -PublishNuget $true` /
@@ -60,7 +60,7 @@ changing cmdlet docs; don't edit the generated files.
 ## Gotchas
 
 - `ImagePlayground.Tests.ps1` sets `IMAGEPLAYGROUND_DEVELOPMENT=1`, so the module
-  loads binaries from `Sources/ImagePlayground.PowerShell/bin/Debug/<net8.0|net472>`.
+  loads binaries from `Sources/ImagePlayground.PowerShell/bin/Debug/<net10.0|net472>`.
   Build that project in Debug first, or the tests run against stale binaries.
 - ChartForgeX and CodeGlyphX come from NuGet. To build against sibling checkouts,
   pass `-p:UseLocalChartForgeXProject=true` or `-p:UseLocalCodeGlyphXProject=true`
