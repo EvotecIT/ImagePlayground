@@ -114,7 +114,7 @@ Build-Module -ModuleName 'ImagePlayground' -RunMode $RunMode -SkipInstall:$SkipI
         NETProjectName                    = 'ImagePlayground.PowerShell'
         NETProjectPath                    = 'Sources\ImagePlayground.PowerShell\ImagePlayground.PowerShell.csproj'
         NETConfiguration                  = 'Release'
-        NETFramework                      = 'net8.0', 'net472'
+        NETFramework                      = 'net10.0', 'net472'
         NETAssemblyLoadContext            = $true
         NETAssemblyTypeAcceleratorMode    = 'Enums'
         NETAssemblyTypeAcceleratorAssemblies = @(

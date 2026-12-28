@@ -1,4 +1,4 @@
-#if NET8_0
+#if NET10_0_OR_GREATER
 using System;
 using System.IO;
 using System.Linq;
